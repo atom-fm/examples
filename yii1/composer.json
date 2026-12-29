@@ -1,0 +1,31 @@
+{
+    "name": "atom-fm/example-yii1",
+    "description": "Yii 1.1 product catalogue with Atom Pages",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "atom-fm/yii1": "^0.1.1",
+        "atom-fm/components": "^0.4",
+        "atom-fm/page": "^1.1",
+        "atom-fm/view": "^1.3",
+        "yiisoft/yii": "^1.1.33"
+    },
+    "autoload": {
+        "psr-4": {
+            "Catalogue\\": "src/"
+        }
+    },
+    "scripts": {
+        "pre-install-cmd": [
+            "@php setup.php"
+        ],
+        "pre-update-cmd": [
+            "@php setup.php"
+        ],
+        "demo": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -d variables_order=EGPCS -S 127.0.0.1:8080 -t public public/index.php"
+        ]
+    }
+}

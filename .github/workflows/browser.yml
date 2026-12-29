@@ -1,0 +1,53 @@
+name: Browser tests
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [yii1, yii2, yii3, symfony, laravel, slim]
+    env:
+      APP: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: intl, mbstring, pdo_sqlite
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Export one example and the browser suite
+        run: |
+          mkdir "$RUNNER_TEMP/standalone"
+          git archive HEAD "$APP" tests | tar -x -C "$RUNNER_TEMP/standalone"
+      - name: Install released dependencies
+        run: |
+          cd "$RUNNER_TEMP/standalone/$APP"
+          composer validate --strict
+          composer install --no-interaction --prefer-dist --no-progress
+          composer audit --locked
+          if [[ "$APP" == yii3 || "$APP" == symfony ]]; then composer populate; fi
+      - name: Test pages and state in Chromium
+        run: |
+          cd "$RUNNER_TEMP/standalone/tests"
+          npm ci
+          npx playwright install --with-deps chromium
+          npm test -- "$APP"
+      - name: Upload clean source from the checkout
+        uses: actions/upload-artifact@v4
+        with:
+          name: atom-${{ matrix.app }}
+          path: ${{ matrix.app }}/
+          include-hidden-files: true
+          if-no-files-found: error
