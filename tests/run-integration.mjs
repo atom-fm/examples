@@ -5,7 +5,7 @@ import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const apps = ["yii1", "yii2", "yii3", "symfony", "laravel", "slim"];
+const apps = ["atom", "yii1", "yii2", "yii3", "symfony", "laravel", "slim"];
 const client = fileURLToPath(new URL(".", import.meta.url));
 const php = process.env.PHP_BINARY || "php";
 

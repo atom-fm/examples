@@ -1,0 +1,7 @@
+<output id="summary">{{ $this->draft->item->summary() }}</output>
+<Form csrf action="/browser-state" submit="draft.item.add(3, 'north', true)">
+    <Button type="submit">Add three</Button>
+</Form>
+<Form csrf action="/browser-state" submit="draft.item.add(4, 'south', false)">
+    <Button type="submit">Add four</Button>
+</Form>

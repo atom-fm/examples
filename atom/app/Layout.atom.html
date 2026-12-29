@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $this->page->title }} · Workshop Supply</title>
+    <ComponentsStyles />
+</head>
+<body>
+    <div atom:update-root>
+        <nav class="navbar navbar-light" aria-label="Primary navigation">
+            <div class="container-xl">
+                <a href="/products" class="navbar-brand" atom:navigate>Workshop Supply</a>
+                <a href="/products" class="nav-link" atom:navigate>Catalogue</a>
+            </div>
+        </nav>
+        <main class="container-xl py-4 py-md-5">
+            <Slot />
+        </main>
+    </div>
+    <ClientScripts morphdom />
+</body>
+</html>

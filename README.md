@@ -7,6 +7,7 @@ Each folder contains a complete application with its own templates and a Compose
 
 | Framework | Example | Storage | Source |
 | --- | --- | --- | --- |
+| [Atom 0.5](atom/) | Product catalogue | Session | [Page](atom/app/Pages/ProductFormPage.php) · [Template](atom/app/Pages/ProductFormPage.atom.html) |
 | [Yii 1.1](yii1/) | Product catalogue | Session | [Page](yii1/src/ProductFormPage.php) · [Template](yii1/views/products/form.atom.html) |
 | [Yii 2](yii2/) | Product catalogue | Session | [Page](yii2/src/ProductFormPage.php) · [Template](yii2/views/products/form.atom.html) |
 | [Yii 3](yii3/) | Product catalogue | SQLite | [Page](yii3/src/Web/Catalogue/ProductFormPage.php) · [Template](yii3/src/Web/Catalogue/form.atom.html) |
@@ -45,7 +46,7 @@ npx playwright install chromium
 npm test -- yii2
 ```
 
-Use the folder name to select an app, or run `npm test` after installing all six.
+Use the folder name to select an app, or run `npm test` after installing all seven.
 On Windows, if PHP uses a batch wrapper, set `$env:PHP_BINARY = php -r 'echo PHP_BINARY;'` in PowerShell.
 The runner starts temporary servers, uses isolated databases and exercises validation, navigation, nested actions, state restoration and MorphDOM.
 

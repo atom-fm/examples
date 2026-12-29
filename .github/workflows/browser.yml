@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [yii1, yii2, yii3, symfony, laravel, slim]
+        app: [atom, yii1, yii2, yii3, symfony, laravel, slim]
     env:
       APP: ${{ matrix.app }}
     steps:

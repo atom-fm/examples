@@ -1,0 +1,24 @@
+{
+    "name": "atom-fm/example-atom",
+    "description": "Native Atom catalogue with Pages, form models and MorphDOM",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "atom-fm/framework": "^0.5",
+        "atom-fm/components": "^0.4",
+        "atom-fm/page": "^1.1",
+        "atom-fm/view": "^1.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "scripts": {
+        "demo": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -d variables_order=EGPCS -S 127.0.0.1:8080 -t public public/index.php"
+        ]
+    }
+}
