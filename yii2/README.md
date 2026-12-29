@@ -1,6 +1,8 @@
 # Product catalogue with Yii 2
 
-This example uses [atom-fm/yii2](https://packagist.org/packages/atom-fm/yii2). Use PHP 8.4 with Intl and Mbstring, and Composer 2.
+Try a product form with server-side Yii validation and partial page updates. No database or JavaScript build step is required.
+
+[Download the examples](https://github.com/atom-fm/examples/archive/refs/heads/main.zip), extract the ZIP and open a terminal in the yii2 folder. This example uses [atom-fm/yii2](https://packagist.org/packages/atom-fm/yii2). Use PHP 8.4 with Intl and Mbstring, and Composer 2.
 
 ```sh
 composer install
@@ -13,6 +15,6 @@ Data lives in your browser session. Use a private window for a fresh session. St
 
 ## Follow a request
 
-Start with the [page](src/ProductFormPage.php) and the [template](views/products/form.atom.html). The framework handles routing and sessions. Atom Pages invokes the form action, and Atom Client uses MorphDOM to update the page.
+Start with the [page](src/ProductFormPage.php) and the [template](views/products/form.atom.html). The [form](src/ProductForm.php) lists the writable fields and defines Yii validation rules. The Yii 2 adapter checks CSRF through Yii, binds the submitted fields and invokes the form action. Atom Client uses MorphDOM to update the page.
 
 The [browser suite](https://github.com/atom-fm/examples/tree/main/tests) also exercises nested state and session isolation.

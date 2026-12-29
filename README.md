@@ -2,7 +2,7 @@
 
 [![Browser tests](https://github.com/atom-fm/examples/actions/workflows/browser.yml/badge.svg)](https://github.com/atom-fm/examples/actions/workflows/browser.yml)
 
-Pick a framework to see how Atom Pages, View, Components and Client work together.
+All seven apps serve the same product catalogue at /products. Compare the form templates and see how each framework handles validation, storage and redirects.
 Each folder contains a complete application with its own templates and a Composer lockfile using released packages.
 
 | Framework | Example | Storage | Source |
@@ -12,8 +12,8 @@ Each folder contains a complete application with its own templates and a Compose
 | [Yii 2](yii2/) | Product catalogue | Session | [Page](yii2/src/ProductFormPage.php) · [Template](yii2/views/products/form.atom.html) |
 | [Yii 3](yii3/) | Product catalogue | SQLite | [Page](yii3/src/Web/Catalogue/ProductFormPage.php) · [Template](yii3/src/Web/Catalogue/form.atom.html) |
 | [Symfony 7.4](symfony/) | Product catalogue | SQLite | [Page](symfony/src/Page/ProductFormPage.php) · [Template](symfony/src/View/form.atom.html) |
-| [Laravel 12](laravel/) | Field Notes | Session | [Page](laravel/app/Pages/NotesPage.php) · [Template](laravel/resources/views/notes.blade.php) |
-| [Slim 4](slim/) | Field Notes | Session | [Page](slim/app/Pages/FieldNotesPage.php) · [Template](slim/app/Views/FieldNotes.atom.html) |
+| [Laravel 12](laravel/) | Catalogue and Field Notes | Session | [Page](laravel/app/Pages/ProductFormPage.php) · [Template](laravel/resources/views/catalogue/form.atom.html) |
+| [Slim 4](slim/) | Catalogue and Field Notes | Session | [Page](slim/app/Pages/ProductFormPage.php) · [Template](slim/app/Views/Catalogue/form.atom.html) |
 
 ## Run an example
 

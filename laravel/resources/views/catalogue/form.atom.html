@@ -1,0 +1,19 @@
+<CatalogueLayout :title="$this->title">
+    <CatalogueHeader :title="$this->title" description="Save the product details for the workshop catalogue." />
+
+    <div class="row">
+        <div class="col-12 col-md-9 col-lg-7">
+            <Card>
+                <Form :model="$this->form" submit="form.submit(true)" csrf>
+                    <TextField name="name" label="Product name" required maxlength="80" errorRole="alert" />
+                    <TextAreaField name="description" label="Description" required maxlength="500" rows="4" errorRole="alert" />
+                    <TextField name="price" label="Price (USD)" required inputmode="decimal" placeholder="19.95" errorRole="alert" />
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        <Button type="submit" variant="primary">Save product</Button>
+                        <Button href="/products" atom:navigate appearance="outline">Cancel</Button>
+                    </div>
+                </Form>
+            </Card>
+        </div>
+    </div>
+</CatalogueLayout>

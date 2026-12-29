@@ -1,4 +1,4 @@
-# Field Notes with Slim 4
+# Product catalogue and Field Notes with Slim 4
 
 This example uses [atom-fm/slim](https://packagist.org/packages/atom-fm/slim). Use PHP 8.4 with Intl and Mbstring, and Composer 2.
 
@@ -6,6 +6,8 @@ This example uses [atom-fm/slim](https://packagist.org/packages/atom-fm/slim). U
 composer install
 composer demo
 ```
+
+Open the [product catalogue](http://127.0.0.1:8080/products). Try an invalid price, then correct it and save. The [page](app/Pages/ProductFormPage.php), [form](app/Workshop/ProductForm.php) and [template](app/Views/Catalogue/form.atom.html) show how validation and saving work.
 
 Open [Field Notes](http://127.0.0.1:8080/). Try a two-character note to trigger validation, then save a longer note and open the archive. Reload to check that the note persists.
 
