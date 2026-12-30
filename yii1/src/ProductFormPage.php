@@ -25,6 +25,6 @@ final class ProductFormPage extends CataloguePage
         $product = $this->productId === null ? null : $this->product($this->productId);
         $this->title = $this->controller->pageTitle = $product === null ? "Add product" : "Edit product";
         $this->form = new ProductForm($this->products, $product);
-        $this->respond("form");
+        $this->respond("ProductFormPage");
     }
 }

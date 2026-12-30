@@ -13,7 +13,7 @@ use CatalogueData\Products;
 
 final class ProductsPage extends Page
 {
-    public const string TEMPLATE = "catalogue.index";
+    public const string TEMPLATE = "catalogue::ProductsPage";
 
     #[Uri("id")]
     public readonly ?int $productId;

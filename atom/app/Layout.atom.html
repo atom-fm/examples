@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $this->page->title }} · Workshop Supply</title>
+    <title>{{ $this->page?->title ?? $this->title }} · Workshop Supply</title>
     <ComponentsStyles />
 </head>
 <body>

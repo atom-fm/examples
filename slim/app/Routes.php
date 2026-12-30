@@ -47,9 +47,9 @@ final class Routes
                 default => new ProductsPage($products, $product),
             };
             $views = new AtomView(
-                __DIR__ . "/Views/Catalogue",
+                \CatalogueData\Catalogue::TEMPLATES,
                 ["CatalogueLayout" => CatalogueLayout::class, "Slot" => Slot::class],
-                dirname(__DIR__) . "/components",
+                \CatalogueData\Catalogue::COMPONENTS,
             );
             return (new PageResponder($views))->respond($request, $response, $page);
         };

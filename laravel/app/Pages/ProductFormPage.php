@@ -11,7 +11,7 @@ use CatalogueData\Products;
 
 final class ProductFormPage extends Page
 {
-    public const string TEMPLATE = "catalogue.form";
+    public const string TEMPLATE = "catalogue::ProductFormPage";
 
     #[Uri("id")]
     public readonly ?int $productId;

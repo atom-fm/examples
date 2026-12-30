@@ -3,16 +3,26 @@
     "type": "project",
     "description": "Laravel Field Notes with Atom Pages, Blade, Components and MorphDOM",
     "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../packages/catalogue",
+            "options": {
+                "versions": {"atom-fm/example-catalogue": "1.0.0"},
+                "reference": "none"
+            }
+        }
+    ],
     "require": {
         "php": "^8.4",
         "ext-pdo_sqlite": "*",
+        "atom-fm/example-catalogue": "^1.0",
         "atom-fm/laravel": "^0.2.0",
         "atom-fm/page": "^1.2.0",
         "laravel/framework": "^12.0"
     },
     "autoload": {
         "psr-4": {
-            "CatalogueData\\": "catalogue/",
             "App\\": "app/",
             "Workshop\\": "app/Workshop/"
         }

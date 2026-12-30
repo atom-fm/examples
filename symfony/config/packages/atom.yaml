@@ -1,6 +1,6 @@
 atom:
-    directory: '%kernel.project_dir%/src/View'
-    component_directory: '%kernel.project_dir%/components'
+    directory: !php/const CatalogueData\Catalogue::TEMPLATES
+    component_directory: !php/const CatalogueData\Catalogue::COMPONENTS
     strict_components: true
     components:
         Slot: Atom\View\Component\Slot

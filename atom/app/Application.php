@@ -43,7 +43,9 @@ final class Application extends \Atom\Application
 
     protected function components(ComponentRegistry $components): void
     {
-        $components->register("Slot", Slot::class)->discover(__DIR__ . "/Components");
+        $components->register("Slot", Slot::class)
+            ->register("CatalogueLayout", Layout::class)
+            ->discover(\CatalogueData\Catalogue::COMPONENTS);
     }
 
     protected function pages(PageRegistry $pages): void

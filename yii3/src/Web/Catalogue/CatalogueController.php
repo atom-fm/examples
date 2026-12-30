@@ -58,7 +58,7 @@ final readonly class CatalogueController
         $page = new ProductsPage(
             $this->products, $product,
         );
-        return $this->pages->respond($request, $page, "index");
+        return $this->pages->respond($request, $page, "SharedCatalogue/ProductsPage");
     }
 
     private function form(ServerRequestInterface $request, ?Product $product = null): ResponseInterface
@@ -66,7 +66,7 @@ final readonly class CatalogueController
         $page = new ProductFormPage(
             $this->products, $product, $this->validator,
         );
-        return $this->pages->respond($request, $page, "form");
+        return $this->pages->respond($request, $page, "SharedCatalogue/ProductFormPage");
     }
 
     private function redirect(): ResponseInterface

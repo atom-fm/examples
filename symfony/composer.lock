@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "347038e07f0b500c1b34bd627ccebe47",
+    "content-hash": "66b68786d6b565d71e7a0f1283555e4c",
     "packages": [
         {
             "name": "atom-fm/client",
@@ -90,6 +90,32 @@
                 "source": "https://github.com/atom-fm/components/tree/v0.4.1"
             },
             "time": "2026-12-29T23:04:19+00:00"
+        },
+        {
+            "name": "atom-fm/example-catalogue",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../packages/catalogue"
+            },
+            "require": {
+                "composer-runtime-api": "^2.1",
+                "ext-pdo_sqlite": "*",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "CatalogueData\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Shared PDO product catalogue, schema and Atom templates for the standalone examples",
+            "transport-options": {
+                "relative": true
+            }
         },
         {
             "name": "atom-fm/page",

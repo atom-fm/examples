@@ -1,0 +1,16 @@
+{
+    "name": "atom-fm/example-catalogue",
+    "description": "Shared PDO product catalogue, schema and Atom templates for the standalone examples",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "ext-pdo_sqlite": "*",
+        "composer-runtime-api": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "CatalogueData\\": "src/"
+        }
+    }
+}

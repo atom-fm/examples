@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CatalogueData;
 
+use Composer\InstalledVersions;
 use PDO;
 use RuntimeException;
 
@@ -16,7 +17,7 @@ final class Products
 
     public function __construct()
     {
-        $file = getenv("CATALOGUE_DATABASE") ?: __DIR__ . "/products.sqlite";
+        $file = getenv("CATALOGUE_DATABASE") ?: InstalledVersions::getRootPackage()["install_path"] . "/catalogue/products.sqlite";
         $this->db = new PDO("sqlite:" . $file, options: [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_TIMEOUT => 5,
@@ -27,7 +28,7 @@ final class Products
             $this->db->exec("BEGIN IMMEDIATE");
             try {
                 if (!$this->hasTable()) {
-                    $this->db->exec(file_get_contents(__DIR__ . "/schema.sql"));
+                    $this->db->exec(file_get_contents(__DIR__ . "/../schema.sql"));
                 }
                 $this->db->exec("COMMIT");
             } catch (\Throwable $error) {

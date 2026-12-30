@@ -13,6 +13,7 @@ use Atom\Validation\Rules\MaxLength;
 use Atom\Validation\Rules\MinLength;
 use Atom\Validation\Rules\Pattern;
 use Atom\Validation\Rules\Required;
+use CatalogueData\Price;
 
 final class ProductForm extends Form
 {
@@ -29,7 +30,7 @@ final class ProductForm extends Form
     {
         $this->name = $product->name ?? "";
         $this->description = $product->description ?? "";
-        $this->price = $product ? number_format($product->price_cents / 100, 2, ".", "") : "";
+        $this->price = $product ? Price::format($product->price_cents) : "";
     }
 
     #[PageAction]
@@ -42,9 +43,7 @@ final class ProductForm extends Form
             return null;
         }
 
-        [$dollars, $fraction] = array_pad(explode(".", $this->price), 2, "");
-        $cents = (int) $dollars * 100 + (int) str_pad($fraction, 2, "0");
-        $products->save($this->product?->id, $this->name, $this->description, $cents);
+        $products->save($this->product?->id, $this->name, $this->description, Price::cents($this->price));
         return ActionResult::saved($this->product ? "Product changes saved." : "Product added to the catalogue.", "/products");
     }
 }

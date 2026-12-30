@@ -26,7 +26,7 @@ final class ProductsPage extends CataloguePage
         }
         $this->deleteProduct = $this->productId === null ? null : $this->product($this->productId);
         $this->controller->view->title = "Product catalogue";
-        return $this->respond("index");
+        return $this->respond("ProductsPage");
     }
 
     #[PageAction]

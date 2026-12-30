@@ -6,6 +6,6 @@ use Atom\View\Component\Slot;
 use Workshop\CatalogueLayout;
 
 return [
-    "component_directory" => dirname(__DIR__) . "/components",
+    "component_directory" => \CatalogueData\Catalogue::COMPONENTS,
     "components" => ["CatalogueLayout" => CatalogueLayout::class, "Slot" => Slot::class],
 ];

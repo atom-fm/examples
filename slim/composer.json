@@ -3,9 +3,20 @@
     "type": "project",
     "description": "Two-page Slim navigation example for Atom Client",
     "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../packages/catalogue",
+            "options": {
+                "versions": {"atom-fm/example-catalogue": "1.0.0"},
+                "reference": "none"
+            }
+        }
+    ],
     "require": {
         "php": "^8.4",
         "ext-pdo_sqlite": "*",
+        "atom-fm/example-catalogue": "^1.0",
         "atom-fm/slim": "^0.2.0",
         "slim/slim": "^4",
         "slim/psr7": "^1",
@@ -15,7 +26,6 @@
     },
     "autoload": {
         "psr-4": {
-            "CatalogueData\\": "catalogue/",
             "App\\": "app/",
             "Workshop\\": "app/Workshop/"
         }

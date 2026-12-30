@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 use CatalogueData\Products;
 
 AtomAssets::routes();
+view()->addNamespace("catalogue", \CatalogueData\Catalogue::TEMPLATES);
 
 if (getenv("ATOM_BROWSER_TESTS") === "1" && PHP_SAPI === "cli-server") {
     require_once dirname(__DIR__) . "/tests/state/Laravel.php";

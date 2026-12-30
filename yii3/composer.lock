@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1e37cdd04bfe9a66925895fd6b93ba2b",
+    "content-hash": "5b9ff573c1ea1678c5cc78fb929fb6c4",
     "packages": [
         {
             "name": "alexkart/curl-builder",
@@ -137,6 +137,32 @@
                 "source": "https://github.com/atom-fm/components/tree/v0.4.1"
             },
             "time": "2026-12-29T23:04:19+00:00"
+        },
+        {
+            "name": "atom-fm/example-catalogue",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../packages/catalogue"
+            },
+            "require": {
+                "composer-runtime-api": "^2.1",
+                "ext-pdo_sqlite": "*",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "CatalogueData\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Shared PDO product catalogue, schema and Atom templates for the standalone examples",
+            "transport-options": {
+                "relative": true
+            }
         },
         {
             "name": "atom-fm/page",

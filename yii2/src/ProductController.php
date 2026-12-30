@@ -10,7 +10,7 @@ final class ProductController extends Controller
 {
     public function getViewPath(): string
     {
-        return dirname(__DIR__) . "/views/products";
+        return \CatalogueData\Catalogue::TEMPLATES;
     }
 
     public function actions(): array

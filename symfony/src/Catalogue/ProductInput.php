@@ -25,11 +25,4 @@ abstract class ProductInput extends Form
     {
         return ["name", "description", "price"];
     }
-
-    public function priceCents(): int
-    {
-        [$whole, $fraction] = array_pad(explode('.', $this->price, 2), 2, '');
-
-        return (int) $whole * 100 + (int) str_pad($fraction, 2, '0');
-    }
 }

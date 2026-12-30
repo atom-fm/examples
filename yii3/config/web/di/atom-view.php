@@ -10,5 +10,5 @@ return [
     ViewRenderer::class => static fn (): ViewRenderer => AtomView::renderer([
         "CatalogueLayout" => CatalogueLayout::class,
         "Slot" => \Atom\View\Component\Slot::class,
-    ], componentDirectory: dirname(__DIR__, 3) . "/components", strictComponents: true),
+    ], componentDirectory: \CatalogueData\Catalogue::COMPONENTS, strictComponents: true),
 ];

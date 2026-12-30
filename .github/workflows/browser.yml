@@ -27,15 +27,14 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: tests/package-lock.json
-      - name: Check the shared catalogue files
+      - name: Build standalone source and test a separate copy
         run: |
-          for file in Product.php Products.php schema.sql; do
-            cmp "atom/catalogue/$file" "$APP/catalogue/$file"
-          done
-      - name: Export one example and the browser suite
-        run: |
+          composer validate --strict --working-dir=packages/catalogue
+          composer validate --strict --working-dir="$APP"
+          node tools/export.mjs "$APP" "$RUNNER_TEMP/download"
           mkdir "$RUNNER_TEMP/standalone"
-          git archive HEAD "$APP" tests | tar -x -C "$RUNNER_TEMP/standalone"
+          cp -R "$RUNNER_TEMP/download" "$RUNNER_TEMP/standalone/$APP"
+          cp -R tests "$RUNNER_TEMP/standalone/tests"
       - name: Install released dependencies
         run: |
           cd "$RUNNER_TEMP/standalone/$APP"
@@ -48,10 +47,10 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
           npm test -- "$APP"
-      - name: Upload clean source from the checkout
+      - name: Upload tested standalone source
         uses: actions/upload-artifact@v4
         with:
           name: atom-${{ matrix.app }}
-          path: ${{ matrix.app }}/
+          path: ${{ runner.temp }}/download/
           include-hidden-files: true
           if-no-files-found: error

@@ -11,6 +11,7 @@ use Atom\View\Component\TemplateFragment;
 
 final class Layout extends TemplateComponent
 {
-    public Page $page;
+    public ?Page $page = null;
+    public string $title = "";
     public Fragment|TemplateFragment|null $content = null;
 }

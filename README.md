@@ -3,17 +3,17 @@
 [![Browser tests](https://github.com/atom-fm/examples/actions/workflows/browser.yml/badge.svg)](https://github.com/atom-fm/examples/actions/workflows/browser.yml)
 
 All seven apps serve the same product catalogue at /products. Compare the form templates and see how each framework handles validation, storage and redirects.
-Each folder contains a complete application with its own templates and a Composer lockfile using released packages.
+The apps use released Atom packages and one local [catalogue package](packages/catalogue/). Keep the repository layout intact for development. Each CI download includes the package inside the app.
 
 | Framework | Example | Storage | Source |
 | --- | --- | --- | --- |
-| [Atom 0.5](atom/) | Product catalogue | SQLite | [Page](atom/app/Pages/ProductFormPage.php) · [Template](atom/app/Pages/ProductFormPage.atom.html) |
-| [Yii 1.1](yii1/) | Product catalogue | SQLite | [Page](yii1/src/ProductFormPage.php) · [Template](yii1/views/products/form.atom.html) |
-| [Yii 2](yii2/) | Product catalogue | SQLite | [Page](yii2/src/ProductFormPage.php) · [Template](yii2/views/products/form.atom.html) |
-| [Yii 3](yii3/) | Product catalogue | SQLite | [Page](yii3/src/Web/Catalogue/ProductFormPage.php) · [Template](yii3/src/Web/Catalogue/form.atom.html) |
-| [Symfony 7.4](symfony/) | Product catalogue | SQLite | [Page](symfony/src/Page/ProductFormPage.php) · [Template](symfony/src/View/form.atom.html) |
-| [Laravel 12](laravel/) | Catalogue and Field Notes | SQLite | [Page](laravel/app/Pages/ProductFormPage.php) · [Template](laravel/resources/views/catalogue/form.atom.html) |
-| [Slim 4](slim/) | Catalogue and Field Notes | SQLite | [Page](slim/app/Pages/ProductFormPage.php) · [Template](slim/app/Views/Catalogue/form.atom.html) |
+| [Atom 0.5](atom/) | Product catalogue | SQLite | [Page](atom/app/Pages/ProductFormPage.php) |
+| [Yii 1.1](yii1/) | Product catalogue | SQLite | [Page](yii1/src/ProductFormPage.php) |
+| [Yii 2](yii2/) | Product catalogue | SQLite | [Page](yii2/src/ProductFormPage.php) |
+| [Yii 3](yii3/) | Product catalogue | SQLite | [Page](yii3/src/Web/Catalogue/ProductFormPage.php) |
+| [Symfony 7.4](symfony/) | Product catalogue | SQLite | [Page](symfony/src/Page/ProductFormPage.php) |
+| [Laravel 12](laravel/) | Catalogue and Field Notes | SQLite | [Page](laravel/app/Pages/ProductFormPage.php) |
+| [Slim 4](slim/) | Catalogue and Field Notes | SQLite | [Page](slim/app/Pages/ProductFormPage.php) |
 
 ## Run an example
 
@@ -32,9 +32,11 @@ Open [the catalogue](http://127.0.0.1:8080/products) or [Field Notes](http://127
 Run one demo at a time on port 8080. Stop it with Ctrl+C.
 The setup scripts create local configuration where needed and preserve existing keys.
 
-## Catalogue storage
+## Shared catalogue
 
-Each app includes a copy of the same [PDO repository](atom/catalogue/Products.php), [product](atom/catalogue/Product.php) and [SQLite schema](atom/catalogue/schema.sql). CI compares these files before testing each standalone app. When changing data access, update all seven copies together.
+The [PDO repository](packages/catalogue/src/Products.php), [product](packages/catalogue/src/Product.php), [prices](packages/catalogue/src/Price.php), [schema](packages/catalogue/schema.sql), [page templates](packages/catalogue/templates/) and [header](packages/catalogue/components/CatalogueHeader.atom.html) live in one local Composer package. Each framework provides its layout, routing, validation and actions.
+
+To export one app from a checkout, run `node tools/export.mjs yii2 dist/yii2` with Node.js 22, Git and Composer. Use a new output directory. The exporter copies tracked sources, bundles the package and adjusts the lockfile. CI installs and tests a separate copy before uploading the clean download.
 
 The first catalogue request creates a local `catalogue/products.sqlite` outside the public directory and inserts two sample products. Changes persist across browser sessions and server restarts. Clearing all products leaves an empty catalogue. To start fresh, stop the server and move the file aside.
 

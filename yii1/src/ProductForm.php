@@ -8,6 +8,7 @@ use Atom\Page\ActionResult;
 use Atom\Page\PageAction;
 use Atom\Yii1\Form;
 use CatalogueData\Products;
+use CatalogueData\Price;
 
 final class ProductForm extends Form
 {
@@ -19,7 +20,7 @@ final class ProductForm extends Form
     {
         $this->name = $product->name ?? "";
         $this->description = $product->description ?? "";
-        $this->price = $product ? number_format($product->price_cents / 100, 2, ".", "") : "";
+        $this->price = $product ? Price::format($product->price_cents) : "";
     }
 
     protected function fields(): array
@@ -35,16 +36,10 @@ final class ProductForm extends Form
             return null;
         }
 
-        $this->products->save($this->product?->id, $this->name, $this->description, $this->priceCents());
+        $this->products->save($this->product?->id, $this->name, $this->description, Price::cents($this->price));
         return ActionResult::saved(
             $this->product === null ? "Product added to the catalogue." : "Product changes saved.",
             "/products",
         );
-    }
-
-    public function priceCents(): int
-    {
-        [$whole, $fraction] = array_pad(explode(".", $this->price, 2), 2, "");
-        return (int) $whole * 100 + (int) str_pad($fraction, 2, "0");
     }
 }

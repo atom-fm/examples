@@ -3,9 +3,20 @@
     "description": "Native Atom catalogue with Pages, form models and MorphDOM",
     "type": "project",
     "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../packages/catalogue",
+            "options": {
+                "versions": {"atom-fm/example-catalogue": "1.0.0"},
+                "reference": "none"
+            }
+        }
+    ],
     "require": {
         "php": "^8.4",
         "ext-pdo_sqlite": "*",
+        "atom-fm/example-catalogue": "^1.0",
         "atom-fm/framework": "^0.5.1",
         "atom-fm/components": "^0.4.1",
         "atom-fm/page": "^1.2.0",
@@ -13,7 +24,6 @@
     },
     "autoload": {
         "psr-4": {
-            "CatalogueData\\": "catalogue/",
             "App\\": "app/"
         }
     },

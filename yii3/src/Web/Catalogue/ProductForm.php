@@ -10,6 +10,7 @@ use CatalogueData\Products;
 use Atom\Page\ActionResult;
 use Atom\Page\PageAction;
 use Yiisoft\Validator\Validator;
+use CatalogueData\Price;
 
 final class ProductForm extends ProductInput
 {
@@ -21,7 +22,7 @@ final class ProductForm extends ProductInput
         parent::__construct(
             $product->name ?? "",
             $product->description ?? "",
-            $product ? number_format($product->price_cents / 100, 2, ".", "") : "",
+            $product ? Price::format($product->price_cents) : "",
         );
     }
 
@@ -32,7 +33,7 @@ final class ProductForm extends ProductInput
             return null;
         }
 
-        $this->products->save($this->product?->id, $this->name, $this->description, $this->priceCents());
+        $this->products->save($this->product?->id, $this->name, $this->description, Price::cents($this->price));
         return ActionResult::saved(
             $this->product === null ? "Product added to the catalogue." : "Product changes saved.",
             "/products",
