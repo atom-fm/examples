@@ -36,12 +36,8 @@
         <nav class="navbar navbar-light" aria-label="Pages">
             <div class="container-xl">
                 <div class="nav nav-pills">
-                    @foreach (["/" => "Field notes", "/archive" => "Archive"] as $href => $label)
-                        <a class="nav-link{{ $title === $label ? " active" : "" }}"
-                           href="{{ $href }}" atom:navigate @if ($title === $label) aria-current="page" @endif>
-                            {{ $label }}
-                        </a>
-                    @endforeach
+                    <a :class="$title === 'Field notes' ? 'nav-link active' : 'nav-link'" href="/" atom:navigate :aria-current="$title === 'Field notes' ? 'page' : null">Field notes</a>
+                    <a :class="$title === 'Archive' ? 'nav-link active' : 'nav-link'" href="/archive" atom:navigate :aria-current="$title === 'Archive' ? 'page' : null">Archive</a>
                 </div>
                 <div class="dropdown">
                     <button type="button" class="btn dropdown-toggle" atom:toggle
@@ -62,29 +58,34 @@
             </div>
             <div class="page-body">
                 <div class="container-xl">
-                    @if (session("savedNotice"))
-                        <div id="{{ session("savedNotice") }}" class="alert alert-success save-notice" role="status" atom:transition atom:remove-after="5000" atom:click-outside="remove"><span>Note saved.</span></div>
+                    @if($noticeId !== "")
+                        <div id="{{ $noticeId }}" class="alert alert-success save-notice" role="status" atom:transition atom:remove-after="5000" atom:click-outside="remove"><span>Note saved.</span></div>
                     @endif
-                    @if (!$page->archive)
-                        @atom
-                            <Form method="post" action="/" submit="form.submit(true)" class="card">
-                                <input type="hidden" name="_token" :value="$csrfToken" />
-                                <div class="card-body">
-                                    <button type="button" class="btn btn-link px-0" atom:show
-                                            aria-controls="note-help" aria-expanded="false">Writing tips</button>
-                                    <div id="note-help" class="mb-2" hidden atom:click-outside="hide">
-                                        <small>Include the location and what you observed.</small>
-                                    </div>
-                                    <TextAreaField name="note" label="Note" aria-label="Note" rows="3" required
-                                                   :value="$note ?? ''" :model="$validation ?? null" errorRole="alert" />
+                    @if(!$page->archive)
+                        <Form csrf method="post" action="/" submit="form.submit(true)" class="card">
+                            <div class="card-body">
+                                <button type="button" class="btn btn-link px-0" atom:show
+                                        aria-controls="note-help" aria-expanded="false">Writing tips</button>
+                                <div id="note-help" class="mb-2" hidden atom:click-outside="hide">
+                                    <small>Include the location and what you observed.</small>
                                 </div>
-                                <div class="card-footer">
-                                    <Button type="submit" variant="primary">Save note</Button>
-                                </div>
-                            </Form>
-                        @endatom
+                                <TextAreaField name="note" label="Note" aria-label="Note" rows="3" required
+                                               :value="$note ?? ''" :model="$validation ?? null" errorRole="alert" />
+                            </div>
+                            <div class="card-footer">
+                                <Button type="submit" variant="primary">Save note</Button>
+                            </div>
+                        </Form>
                     @else
-                        @include('archive')
+                        @if($notes === [])
+                            <p>No saved notes yet.</p>
+                        @else
+                            <ul class="list-group">
+                                @foreach($notes as $savedNote)
+                                    <li class="list-group-item">{{ $savedNote }}</li>
+                                @endforeach
+                            </ul>
+                        @endif
                     @endif
                 </div>
             </div>

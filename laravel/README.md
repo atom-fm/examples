@@ -17,6 +17,6 @@ The [catalogue package](../packages/catalogue/) supplies the data access code, h
 
 ## Follow a request
 
-Start with the [page](app/Pages/NotesPage.php) and the [template](resources/views/notes.blade.php). The framework handles routing and sessions. Atom Pages invokes the form action, and Atom Client uses MorphDOM to update the page.
+Start with the [page](app/Pages/NotesPage.php) and the [template](resources/views/notes.atom.html). The framework handles routing and sessions. Atom Pages invokes the form action, and Atom Client uses MorphDOM to update the page.
 
 The [browser suite](https://github.com/atom-fm/examples/tree/main/tests) also exercises nested state and session isolation.

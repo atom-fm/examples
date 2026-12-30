@@ -38,6 +38,7 @@ final class NotesPage extends Page
             "title" => $this->archive ? "Archive" : "Field notes",
             "note" => $this->form->note,
             "validation" => $this->form->validation,
+            "noticeId" => $this->request->session()->get("savedNotice", ""),
             "notes" => $this->request->session()->get("notes", []),
         ];
     }
