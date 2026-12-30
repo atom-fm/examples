@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Workshop;
 
+use CatalogueData\Products;
 use Atom\Page\ActionResult;
 use Atom\Page\PageAction;
 use Atom\Page\BoundForm;
@@ -43,7 +44,7 @@ final class ProductForm extends BoundForm
             return null;
         }
 
-        $this->products->save($this, $this->product?->id);
+        $this->products->save($this->product?->id, $this->name, $this->description, $this->priceCents());
         return ActionResult::saved(
             $this->product === null ? "Product added to the catalogue." : "Product changes saved.",
             "/products",

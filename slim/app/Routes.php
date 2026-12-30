@@ -16,7 +16,7 @@ use DI\Container;
 use Slim\App;
 use Slim\Factory\AppFactory;
 use Workshop\CatalogueLayout;
-use Workshop\Products;
+use CatalogueData\Products;
 
 final class Routes
 {
@@ -37,12 +37,7 @@ final class Routes
         $app->map(["GET", "POST"], "/", [NotesController::class, "index"]);
         $app->get("/archive", [NotesController::class, "archive"]);
         $catalogue = function ($request, $response, array $args) {
-            if (session_status() !== PHP_SESSION_ACTIVE && !session_start()) {
-                throw new \RuntimeException("Unable to start catalogue session.");
-            }
-            $products = new Products($_SESSION["products"] ?? null, static function (array $items): void {
-                $_SESSION["products"] = $items;
-            });
+            $products = new Products();
             $product = isset($args["id"]) ? $products->find((int) $args["id"]) : null;
             if (isset($args["id"]) && $product === null) {
                 return $response->withStatus(404);

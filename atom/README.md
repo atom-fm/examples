@@ -1,20 +1,22 @@
 # Product catalogue with native Atom
 
-This standalone reference uses [Atom Framework 0.5](https://packagist.org/packages/atom-fm/framework), Atom Components and Atom View. It runs on PHP 8.4 with Composer 2. From this directory run
+This standalone reference uses [Atom Framework 0.5](https://packagist.org/packages/atom-fm/framework), Atom Components and Atom View. It runs on PHP 8.4 with Composer 2 and PDO SQLite. From this directory run
 
 ```sh
 composer install
 composer demo
 ```
 
-Open [Workshop Supply](http://127.0.0.1:8080/products). Add a product with an invalid price, correct the value, then edit or delete it. Products live in your browser session. A new private window starts with the two sample products. Stop the local server with Ctrl+C.
+Open [Workshop Supply](http://127.0.0.1:8080/products). Add a product with an invalid price, correct the value, then edit or delete it.
+
+The [PDO repository](catalogue/Products.php) creates `catalogue/products.sqlite` with two products on first use. All visitors see the same products. Set `CATALOGUE_DATABASE` to an absolute path to use a separate SQLite file. Stop the local server with Ctrl+C.
 
 ## Follow the form submission
 
 1. [Application](app/Application.php) registers page discovery, CSRF middleware, component resources and Atom Client. [Layout](app/Layout.atom.html) loads MorphDOM and defines the update root.
 2. [ProductFormPage](app/Pages/ProductFormPage.php) declares both routes. The route ID selects the product on the server. The page initializes the form before Atom binds posted fields through `#[FormModel]`.
 3. The [adjacent template](app/Pages/ProductFormPage.atom.html) binds the model once. Each field uses its name for values and validation messages. The `csrf` attribute supplies the token.
-4. [ProductForm](app/Pages/ProductForm.php) validates the submitted fields. The nested action `form.submit(false)` validates without saving. The Save button calls `form.submit(true)`, which uses the injected [Products](app/Products.php) service and returns a redirect with a flash message.
+4. [ProductForm](app/Pages/ProductForm.php) validates the submitted fields. The nested action `form.submit(false)` validates without saving. The Save button calls `form.submit(true)`, which uses the injected [Products](catalogue/Products.php) service and returns a redirect with a flash message.
 5. [ProductsPage](app/Pages/ProductsPage.php) renders the catalogue and handles delete confirmation.
 
 Compare the form with [Yii 2](https://github.com/atom-fm/examples/tree/main/yii2), [Yii 3](https://github.com/atom-fm/examples/tree/main/yii3) and [Symfony](https://github.com/atom-fm/examples/tree/main/symfony).

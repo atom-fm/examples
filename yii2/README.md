@@ -1,8 +1,8 @@
 # Product catalogue with Yii 2
 
-Try a product form with server-side Yii validation and partial page updates. No database or JavaScript build step is required.
+Try a product form with server-side Yii validation and partial page updates. SQLite is set up automatically. No JavaScript build is required.
 
-[Download the examples](https://github.com/atom-fm/examples/archive/refs/heads/main.zip), extract the ZIP and open a terminal in the yii2 folder. This example uses [atom-fm/yii2](https://packagist.org/packages/atom-fm/yii2). Use PHP 8.4 with Intl and Mbstring, and Composer 2.
+[Download the examples](https://github.com/atom-fm/examples/archive/refs/heads/main.zip), extract the ZIP and open a terminal in the yii2 folder. This example uses [atom-fm/yii2](https://packagist.org/packages/atom-fm/yii2). Use PHP 8.4 with Intl, Mbstring and PDO SQLite, and Composer 2.
 
 ```sh
 composer install
@@ -11,7 +11,7 @@ composer demo
 
 Open [Product catalogue](http://127.0.0.1:8080/products). Add a product with an invalid price to see validation. Correct it, save, edit the product and delete it.
 
-Data lives in your browser session. Use a private window for a fresh session. Stop the server with Ctrl+C.
+The [PDO repository](catalogue/Products.php) creates `catalogue/products.sqlite` with two products on first use. All visitors see the same products. Set `CATALOGUE_DATABASE` to an absolute path to use a separate SQLite file. Stop the server with Ctrl+C.
 
 ## Follow a request
 

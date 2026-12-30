@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Pages;
 
 use App\Layout;
-use App\Products;
+use CatalogueData\Products;
 use Atom\Hydrator\Attributes\FromRoute;
 use Atom\Page\Page;
 
@@ -21,6 +21,6 @@ abstract class CataloguePage extends Page
 
     protected function product(): object
     {
-        return $this->products->all()[$this->id] ?? $this->notFound("Product not found.");
+        return $this->products->find($this->id) ?? $this->notFound("Product not found.");
     }
 }

@@ -1,6 +1,6 @@
 # Product catalogue and Field Notes with Slim 4
 
-This example uses [atom-fm/slim](https://packagist.org/packages/atom-fm/slim). Use PHP 8.4 with Intl and Mbstring, and Composer 2.
+This example uses [atom-fm/slim](https://packagist.org/packages/atom-fm/slim). Use PHP 8.4 with Intl, Mbstring and PDO SQLite, and Composer 2.
 
 ```sh
 composer install
@@ -11,7 +11,7 @@ Open the [product catalogue](http://127.0.0.1:8080/products). Try an invalid pri
 
 Open [Field Notes](http://127.0.0.1:8080/). Try a two-character note to trigger validation, then save a longer note and open the archive. Reload to check that the note persists.
 
-Data lives in your browser session. Use a private window for a fresh session. Stop the server with Ctrl+C.
+The [PDO repository](catalogue/Products.php) creates `catalogue/products.sqlite` with two products on first use. All visitors see the same products. Set `CATALOGUE_DATABASE` to an absolute path to use a separate SQLite file. Field Notes still uses the browser session. Stop the server with Ctrl+C.
 
 ## Follow a request
 

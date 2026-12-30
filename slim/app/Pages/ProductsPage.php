@@ -9,7 +9,7 @@ use Atom\Page\ActionResult;
 use Atom\Page\InvalidPageActionInputException;
 use Atom\Page\PageAction;
 use Atom\Page\Uri;
-use Workshop\Products;
+use CatalogueData\Products;
 
 final class ProductsPage extends Page
 {

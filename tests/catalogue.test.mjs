@@ -47,8 +47,9 @@ async function checkCatalogue(base) {
         await checkUpdate();
     }
 
+    const visitor = await browser.newPage();
     async function persisted() {
-        const list = await page.request.get(base + "/products");
+        const list = await visitor.request.get(base + "/products");
         assert.equal(list.status(), 200);
         return (await list.text()).includes(name);
     }
@@ -105,15 +106,22 @@ async function checkCatalogue(base) {
         await edit.waitFor();
         assert.equal(await notice.textContent(), "Product added to the catalogue.");
         assert.equal(await persisted(), true);
+        const editUrl = new URL(await edit.getAttribute("href"), base).href;
+        assert.equal((await visitor.goto(editUrl)).status(), 200);
+        assert.equal(await visitor.locator('[name="price"]').inputValue(), "12.03");
         await edit.click();
         await checkUpdate();
         assert.equal(await price.inputValue(), "12.03");
-        await price.fill("19.95");
+        await price.fill("17.49");
         await submit("Save product", "form.submit(true)", 303);
         assert.equal(await notice.textContent(), "Product changes saved.");
         await edit.click();
         await checkUpdate();
-        assert.equal(await price.inputValue(), "19.95");
+        assert.equal(await price.inputValue(), "17.49");
+        await visitor.reload();
+        assert.equal(await visitor.locator('[name="price"]').inputValue(), "17.49");
+        await visitor.goto(base + "/products");
+        assert.equal(await visitor.locator('[data-variant="success"][role="status"]').count(), 0);
         await page.getByRole("link", { name: "Cancel", exact: true }).click();
         await checkUpdate();
         assert.equal(await notice.count(), 0);
@@ -139,8 +147,9 @@ async function checkCatalogue(base) {
         assert.equal(await notice.count(), 0);
         assert.equal(await dialog.count(), 0);
         assert.deepEqual(errors, []);
-        console.log(base, updates, "MorphDOM updates on the original root. Validation, preview, create, edit and delete passed.");
+        console.log(base, updates, "MorphDOM updates on the original root. Validation, preview and cross-session create, edit and delete passed.");
     } finally {
+        await visitor.close();
         await page.close();
     }
 }

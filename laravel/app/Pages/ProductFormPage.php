@@ -7,7 +7,7 @@ namespace App\Pages;
 use Atom\Laravel\Page;
 use Atom\Page\Uri;
 use Workshop\ProductForm;
-use Workshop\Products;
+use CatalogueData\Products;
 
 final class ProductFormPage extends Page
 {

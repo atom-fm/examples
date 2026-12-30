@@ -1,4 +1,4 @@
-# Run against the local example with PowerShell 7. A new session isolates test data.
+# Run against the local example with PowerShell 7. Start the server with a disposable CATALOGUE_DATABASE.
 param([int] $Port = 8155)
 $ErrorActionPreference = "Stop"
 $session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
@@ -24,6 +24,12 @@ function Test-CataloguePage($path, $status, $pattern, $form = $null) {
     if ($response.Content -match 'name="_csrf" value="([^"]+)"') {
         $script:token = $Matches[1]
     }
+    if ($path -eq "/new" -and $status -eq 200 -and $form._action -eq "form.submit(true)") {
+        if ($response.Content -notmatch 'href="/products/(\d+)/edit"[^>]*aria-label="Edit &lt;Gauge&gt;"') {
+            throw "Cannot identify the created product."
+        }
+        $script:productId = $Matches[1]
+    }
     Write-Output "$status /products$path"
 }
 
@@ -39,16 +45,16 @@ $form.price = "12.03"
 $form._action = "form.submit(false)"
 $form._csrf = $token
 Test-CataloguePage "/new" 200 "Add product" $form
-Test-CataloguePage "/3/edit" 404 "."
+Test-CataloguePage "" 200 '(?s)^(?!.*&lt;Gauge&gt;)'
 $form._action = "form.submit(true)"
 $form._csrf = $token
 Test-CataloguePage "/new" 200 "Product added" $form
 Test-CataloguePage "" 200 "&lt;Gauge&gt;"
-Test-CataloguePage "/3/edit" 200 "12.03"
+Test-CataloguePage "/$productId/edit" 200 "12.03"
 $form.name = "Updated gauge"
 $form._csrf = $token
-Test-CataloguePage "/3/edit" 200 "Product changes saved" $form
-Test-CataloguePage "/3/delete" 200 "Remove Updated gauge"
-Test-CataloguePage "/3/delete" 400 "." @{_csrf=$token; _action="save"}
-Test-CataloguePage "/3/delete" 200 "Product deleted" @{_csrf=$token; _action="delete"}
-Test-CataloguePage "/3/edit" 404 "."
+Test-CataloguePage "/$productId/edit" 200 "Product changes saved" $form
+Test-CataloguePage "/$productId/delete" 200 "Remove Updated gauge"
+Test-CataloguePage "/$productId/delete" 400 "." @{_csrf=$token; _action="save"}
+Test-CataloguePage "/$productId/delete" 200 "Product deleted" @{_csrf=$token; _action="delete"}
+Test-CataloguePage "/$productId/edit" 404 "."

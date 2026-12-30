@@ -18,25 +18,21 @@ async function run(app) {
     const database = "browser-" + randomBytes(12).toString("hex") + ".sqlite";
     const options = ["-d", "variables_order=EGPCS"];
     const runConsole = (...args) => execFileSync(php, [...options, ...args, "--no-interaction"], { cwd, env, stdio: "inherit" });
-    let file;
+    const file = join(cwd, "catalogue", database);
+    env.CATALOGUE_DATABASE = file;
     let server;
     let log = "";
     try {
         if (app === "yii1" || app === "yii2") env.CATALOGUE_COOKIE_KEY = secret.toString("hex");
         if (app === "yii3") {
             env.APP_ENV = "dev";
-            env.YII_CATALOGUE_DATABASE = file = join(cwd, "runtime", database);
-            runConsole("yii", "migrate:up");
         }
         if (app === "symfony") {
             env.APP_ENV = "browser";
             env.APP_DEBUG = "0";
             env.APP_SECRET = secret.toString("hex");
-            file = join(cwd, "var", database);
-            env.DATABASE_URL = "sqlite:///%kernel.project_dir%/var/" + database;
             // The non-debug browser container otherwise retains old component registrations.
             runConsole("bin/console", "cache:clear");
-            runConsole("bin/console", "doctrine:migrations:migrate");
         }
         if (app === "laravel") {
             env.APP_KEY = "base64:" + secret.toString("base64");
@@ -76,7 +72,7 @@ async function run(app) {
             server.kill();
             await stopped;
         }
-        if (file) rmSync(file, { force: true });
+        rmSync(file, { force: true });
     }
 }
 

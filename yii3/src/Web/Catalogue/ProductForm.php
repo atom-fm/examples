@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Web\Catalogue;
 
-use App\Catalogue\Product;
+use CatalogueData\Product;
 use App\Catalogue\ProductInput;
-use App\Catalogue\Products;
+use CatalogueData\Products;
 use Atom\Page\ActionResult;
 use Atom\Page\PageAction;
 use Yiisoft\Validator\Validator;
@@ -32,7 +32,7 @@ final class ProductForm extends ProductInput
             return null;
         }
 
-        $this->products->save($this->name, $this->description, $this->priceCents(), $this->product);
+        $this->products->save($this->product?->id, $this->name, $this->description, $this->priceCents());
         return ActionResult::saved(
             $this->product === null ? "Product added to the catalogue." : "Product changes saved.",
             "/products",

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Pages;
 
-use App\Products;
+use CatalogueData\Products;
 use Atom\Di\Attributes\Inject;
 use Atom\Page\ActionResult;
 use Atom\Page\Form;

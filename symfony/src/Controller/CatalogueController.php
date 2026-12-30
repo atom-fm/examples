@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Entity\Product;
+use CatalogueData\Product;
 use App\Page\ProductFormPage;
 use App\Page\ProductsPage;
-use Doctrine\ORM\EntityManagerInterface;
+use CatalogueData\Products;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -15,7 +15,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 final class CatalogueController extends AbstractController
 {
     public function __construct(
-        private readonly EntityManagerInterface $db,
+        private readonly Products $products,
         private readonly ValidatorInterface $validator,
     ) {}
 
@@ -25,7 +25,7 @@ final class CatalogueController extends AbstractController
     public function index(?int $id = null): ProductsPage
     {
         return new ProductsPage(
-            $this->db,
+            $this->products,
             $id === null ? null : $this->product($id),
         );
     }
@@ -35,7 +35,7 @@ final class CatalogueController extends AbstractController
     public function form(?int $id = null): ProductFormPage
     {
         return new ProductFormPage(
-            $this->db,
+            $this->products,
             $id === null ? null : $this->product($id),
             $this->validator,
         );
@@ -43,6 +43,6 @@ final class CatalogueController extends AbstractController
 
     private function product(int $id): Product
     {
-        return $this->db->find(Product::class, $id) ?? throw $this->createNotFoundException("Product not found.");
+        return $this->products->find($id) ?? throw $this->createNotFoundException("Product not found.");
     }
 }

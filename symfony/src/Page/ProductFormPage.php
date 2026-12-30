@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Page;
 
-use App\Entity\Product;
+use CatalogueData\Product;
 use Atom\Page\Uri;
 use Atom\Symfony\Page;
-use Doctrine\ORM\EntityManagerInterface;
+use CatalogueData\Products;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 final class ProductFormPage extends Page
@@ -21,12 +21,12 @@ final class ProductFormPage extends Page
     public readonly ProductForm $form;
 
     public function __construct(
-        EntityManagerInterface $db,
+        Products $products,
         ?Product $product,
         ValidatorInterface $validator,
     ) {
         $this->productId = $product?->id;
         $this->title = $product === null ? "Add product" : "Edit product";
-        $this->form = new ProductForm($db, $product, $validator);
+        $this->form = new ProductForm($products, $product, $validator);
     }
 }

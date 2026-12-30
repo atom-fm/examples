@@ -7,6 +7,7 @@ namespace Catalogue;
 use Atom\Page\ActionResult;
 use Atom\Page\PageAction;
 use Atom\Yii1\Form;
+use CatalogueData\Products;
 
 final class ProductForm extends Form
 {
@@ -14,7 +15,7 @@ final class ProductForm extends Form
     public string $description;
     public string $price;
 
-    public function __construct(?object $product, private readonly \Closure $save)
+    public function __construct(private readonly Products $products, private readonly ?object $product)
     {
         $this->name = $product->name ?? "";
         $this->description = $product->description ?? "";
@@ -30,7 +31,15 @@ final class ProductForm extends Form
     public function submit(bool $commit): ?ActionResult
     {
         $valid = $this->validate(new ProductInput());
-        return $valid && $commit ? ($this->save)($this) : null;
+        if (!$valid || !$commit) {
+            return null;
+        }
+
+        $this->products->save($this->product?->id, $this->name, $this->description, $this->priceCents());
+        return ActionResult::saved(
+            $this->product === null ? "Product added to the catalogue." : "Product changes saved.",
+            "/products",
+        );
     }
 
     public function priceCents(): int

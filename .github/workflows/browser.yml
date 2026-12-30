@@ -27,6 +27,11 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: tests/package-lock.json
+      - name: Check the shared catalogue files
+        run: |
+          for file in Product.php Products.php schema.sql; do
+            cmp "atom/catalogue/$file" "$APP/catalogue/$file"
+          done
       - name: Export one example and the browser suite
         run: |
           mkdir "$RUNNER_TEMP/standalone"
@@ -37,7 +42,6 @@ jobs:
           composer validate --strict
           composer install --no-interaction --prefer-dist --no-progress
           composer audit --locked
-          if [[ "$APP" == yii3 || "$APP" == symfony ]]; then composer populate; fi
       - name: Test pages and state in Chromium
         run: |
           cd "$RUNNER_TEMP/standalone/tests"

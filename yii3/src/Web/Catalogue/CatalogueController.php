@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Web\Catalogue;
 
-use App\Catalogue\Product;
-use App\Catalogue\Products;
+use CatalogueData\Product;
+use CatalogueData\Products;
 use Atom\Yii3\PageResponder;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;

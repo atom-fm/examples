@@ -4,13 +4,12 @@ This example uses [atom-fm/yii3](https://packagist.org/packages/atom-fm/yii3). U
 
 ```sh
 composer install
-composer populate
 composer demo
 ```
 
 Open [Product catalogue](http://127.0.0.1:8080/products). Add a product with an invalid price to see validation. Correct it, save, edit the product and delete it.
 
-The populate command runs migrations and adds three sample products to the local SQLite database. Stop the server with Ctrl+C.
+The [PDO repository](catalogue/Products.php) creates `catalogue/products.sqlite` with two products on first use. All visitors see the same products. Set `CATALOGUE_DATABASE` to an absolute path to use a separate SQLite file. Stop the server with Ctrl+C.
 
 ## Follow a request
 

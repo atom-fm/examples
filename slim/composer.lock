@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b1decbb8b13a48ec4c0792f0f590b02d",
+    "content-hash": "2b20d393e325625d704d3d45b9c41c7a",
     "packages": [
         {
             "name": "atom-fm/client",
@@ -1092,7 +1092,8 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.4"
+        "php": "^8.4",
+        "ext-pdo_sqlite": "*"
     },
     "platform-dev": {},
     "plugin-api-version": "2.6.0"

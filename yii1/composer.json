@@ -5,6 +5,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
+        "ext-pdo_sqlite": "*",
         "atom-fm/yii1": "^0.2.0",
         "atom-fm/components": "^0.4.1",
         "atom-fm/page": "^1.2.0",
@@ -13,6 +14,7 @@
     },
     "autoload": {
         "psr-4": {
+            "CatalogueData\\": "catalogue/",
             "Catalogue\\": "src/"
         }
     },

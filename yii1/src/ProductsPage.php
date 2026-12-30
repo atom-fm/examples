@@ -7,13 +7,11 @@ namespace Catalogue;
 use Atom\Page\ActionResult;
 use Atom\Page\PageAction;
 use Atom\Page\Uri;
-use Yii;
+use CatalogueData\Products;
 use CHttpException;
 
 final class ProductsPage extends CataloguePage
 {
-    public readonly ProductList $products;
-
     #[Uri("id")]
     public ?int $productId = null;
 
@@ -21,11 +19,11 @@ final class ProductsPage extends CataloguePage
 
     public function run(?int $id = null): void
     {
+        $this->products = new Products();
         if ($this->id === "delete") {
             $this->productId = $id ?? throw new CHttpException(400, "Missing product ID.");
         }
         $this->deleteProduct = $this->productId === null ? null : $this->product($this->productId);
-        $this->products = new ProductList($this->products(...));
         $this->controller->pageTitle = "Product catalogue";
         $this->respond("index");
     }
@@ -34,9 +32,7 @@ final class ProductsPage extends CataloguePage
     public function delete(): ActionResult
     {
         $id = $this->productId ?? throw new CHttpException(400, "Missing product ID.");
-        $products = $this->products();
-        unset($products[$id]);
-        Yii::app()->session->add("products", $products);
+        $this->products->delete($id);
         return ActionResult::saved("Product deleted from the catalogue.", "/products");
     }
 }
