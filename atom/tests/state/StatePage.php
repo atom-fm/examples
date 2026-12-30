@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace BrowserTests;
 
-use App\Layout;
+use App\Components\Layout;
 use Atom\Page\Page;
 use Atom\Page\PageRoute;
 use Atom\Page\State;

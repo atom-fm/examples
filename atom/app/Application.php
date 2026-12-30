@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Components\Layout;
 use Atom\Components\Components;
 use Atom\Di\ServiceProviderRegistry;
 use Atom\Integration\View\ComponentModule;

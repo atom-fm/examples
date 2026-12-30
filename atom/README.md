@@ -15,7 +15,7 @@ The [catalogue package](../packages/catalogue/) supplies the data access code, h
 
 ## Follow the form submission
 
-1. [Application](app/Application.php) registers page discovery, CSRF middleware, component resources and Atom Client. [Layout](app/Layout.atom.html) loads MorphDOM and defines the update root.
+1. [Application](app/Application.php) registers page discovery, CSRF middleware, component resources and Atom Client. [Layout](app/Components/Layout.atom.html) loads MorphDOM and defines the update root.
 2. [ProductFormPage](app/Pages/ProductFormPage.php) declares both routes. The route ID selects the product on the server. The page initializes the form before Atom binds posted fields through `#[FormModel]`.
 3. The [shared template](../packages/catalogue/templates/ProductFormPage.atom.html) binds the model once. Each field uses its name for values and validation messages. The `csrf` attribute supplies the token.
 4. [ProductForm](app/Pages/ProductForm.php) validates the submitted fields. The nested action `form.submit(false)` validates without saving. The Save button calls `form.submit(true)`, which uses the injected [Products](../packages/catalogue/src/Products.php) service and returns a redirect with a flash message.

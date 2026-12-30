@@ -1,0 +1,54 @@
+# Comparing the seven catalogues
+
+Use a full checkout with PHP 8.4, OPcache, PDO SQLite, Intl, Mbstring, Composer 2 and Node 22. Run Composer install in each of the seven app directories with its checked-in lockfile. Keep the local catalogue package in place. Stop other workloads before measuring.
+
+From the repository root run
+
+```sh
+node benchmarks/run.mjs
+```
+
+On Windows with a batch wrapper, set the executable path in PowerShell first.
+
+```powershell
+$env:PHP_BINARY = php -r "echo PHP_BINARY;"
+```
+
+The optional arguments are measured cycles, rounds and warmup cycles, in that order. A quick functional check is `node benchmarks/run.mjs 1 1 1`. Defaults are `20 7 5`. Every completed run replaces `benchmarks/results.json`. Run `node benchmarks/report.mjs` to print the latest results, or pass it a saved JSON filename. The runner needs no browser or npm packages.
+
+## Workload
+
+Each round starts a separate PHP development server per application on loopback with a fresh temporary SQLite database and a new cookie jar. Only one server and one request run at a time. Each round shifts the starting app by three positions. In seven rounds each app occupies each position once. The runner requests production mode, disables debug, enables CLI OPcache and disables JIT. It uses the installed apps as configured, without framework-specific build or cache optimizations.
+
+Each cycle uses the two sample products. It measures the following in order.
+
+1. List products with GET /products. Check both products, the edit link and the current price.
+2. Open GET /products/1/edit. Check the price and read the CSRF token.
+3. Submit an invalid price to the edit URL. Require 422, the retained input and validation markup.
+4. Submit a valid edit using the returned token. Alternate between 12.03 and 17.49, requiring a 303 redirect to /products.
+5. Follow the redirect outside the timings to verify the saved price and consume the flash message.
+
+Timing covers opening a new HTTP connection through receiving the last body byte. The client sends URL-encoded form data and retains session cookies. Startup, warmups, response assertions, assets, browser scripting and MorphDOM are excluded. Any failed check stops the run. A cycle total is the sum of its four measured requests. P95 uses nearest rank.
+
+These numbers compare these particular examples under serial local requests. They include framework bootstrap, middleware, validation, templates, session handling and SQLite. They do not isolate framework overhead or predict throughput with concurrent production workers. Compare several runs on the same machine before drawing conclusions from small differences.
+
+## Lifecycle profiling
+
+See the [Atom and Yii 2 profile](lifecycle.md) for measured results and interpretation. To keep temporary files on the checkout drive, set TEMP and TMP on Windows or TMPDIR on Unix to a writable directory on that drive before starting Node.
+
+To compare native Atom and Yii 2, install both apps normally from their lockfiles, without an optimized autoloader. Use the same PHP and Node setup as above, including the PHP_BINARY setting for Windows wrappers. Composer must be on PATH. Run these commands from the examples root.
+
+```sh
+node benchmarks/profile.mjs 12 6 4
+node benchmarks/profile-report.mjs
+```
+
+The arguments are measured cycles, rounds and warmup cycles. Six rounds balance mode order and app order. The profiler makes disposable copies of both installed applications, including their vendors and local catalogue package. It uses the same four HTTP requests, response checks and isolated SQLite setup as the seven-app benchmark. Neither the checkout nor its installed dependencies are patched. The copies are removed after the run.
+
+- **Control** keeps the installed autoloader and code unchanged.
+- **Trace** wraps selected PHP methods with monotonic timers in disposable copies. It records calls, PHP file counts and raw nanoseconds in `benchmarks/profile.json`. Timers start just before the entry script loads Composer and stop after the application returns. This excludes PHP shutdown, including any deferred session writes. The HTTP measurement includes the extra trace output to disk. Trace timings are for attribution, not for speed rankings.
+- **Optimized** runs `composer dump-autoload -o --no-plugins --no-scripts` on a separate copy without probes. Compare this mode with control to measure the effect of Composer's optimized classmap.
+
+The probes subtract nested measured calls from parent stages. The Composer lookup timer covers `findFile`. Other autoload time includes Composer class loading and Yii's own autoloader. The template parser, renderer and PDO probes cover the same package methods in both applications. Framework-specific categories group different methods doing related work and may include uninstrumented calls. The diagnostic table shows inclusive timings and lookup counts separately. For example, component definition time already includes class loading. Do not add it to the autoload rows.
+
+Local filesystem speed, path lengths, cache state and background work can change these results. Use comparisons within a run. Temporary copies can differ materially from the original checkout. The examples use the same environment as the seven-app benchmark (`APP_ENV=prod`). Native Atom checks for `production` to read a generated page route cache. No route cache was built for this comparison.

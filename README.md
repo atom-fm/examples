@@ -42,6 +42,10 @@ The first catalogue request creates a local `catalogue/products.sqlite` outside 
 
 Set `CATALOGUE_DATABASE` to an absolute SQLite file path before starting the server to use another database. The examples leave previous session data and the old Yii 3 and Symfony databases untouched. To reuse a compatible existing product table, point this variable at a copy of the old database. After upgrading Symfony from the Doctrine example, move any old generated containers out of `var/cache` before installing.
 
+## HTTP benchmark
+
+After installing all seven apps, run `node benchmarks/run.mjs` to compare the shared catalogue. See the [methodology](benchmarks/README.md) and a [local comparison](benchmarks/comparison.md).
+
 ## Browser tests
 
 From a repository checkout, install the app dependencies as above. Use Node.js 22 for the test runner.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App;
+namespace App\Components;
 
 use Atom\Page\Page;
 use Atom\View\Component\Fragment;
