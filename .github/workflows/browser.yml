@@ -48,7 +48,7 @@ jobs:
           npx playwright install --with-deps chromium
           ATOM_TEST_DEFAULT_DATABASE=1 npm test -- "$APP"
       - name: Upload tested standalone source
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: atom-${{ matrix.app }}
           path: ${{ runner.temp }}/download/
