@@ -13,7 +13,7 @@ function Test-CatalogueResponse($path,$status,$pattern,$form=$null) {
         $script:productId=$Matches[1]
     }
 }
-Test-CatalogueResponse '/' 200 'Steel ruler'
+Test-CatalogueResponse '/' 200 'Safety glasses'
 Test-CatalogueResponse '/non-existent-page' 404 '.'
 foreach($a in 'atom.js','morphdom.js','atom-morphdom.js','atom-dialog.css','tabler.min.css'){Test-CatalogueResponse "/assets/$a" 200 '.'}
 Test-CatalogueResponse '/products/new' 200 'name="_action" value="form\.submit\(true\)"'
@@ -25,7 +25,7 @@ Test-CatalogueResponse '/products/new' 422 'Enter a price' $d
 $d.price='12.03';$d._csrf=$token
 $d._action='form.submit(false)'
 Test-CatalogueResponse '/products/new' 200 'Add product' $d
-Test-CatalogueResponse '/products' 200 '(?s)^(?!.*Test gauge).*Steel ruler'
+Test-CatalogueResponse '/products' 200 '(?s)^(?!.*Test gauge).*Safety glasses'
 $d._action='form.submit(true)';$d._csrf=$token
 Test-CatalogueResponse '/products/new' 200 'Product added' $d
 Test-CatalogueResponse "/products/$productId/edit" 200 '12.03'
@@ -34,4 +34,4 @@ $d.name='Edited gauge';$d._csrf=$token
 Test-CatalogueResponse "/products/$productId/edit" 200 'Product changes saved' $d
 Test-CatalogueResponse "/products/$productId/delete" 200 'Remove Edited gauge'
 Test-CatalogueResponse "/products/$productId/delete" 200 'Product deleted' @{_csrf=$token;_action='delete'}
-Test-CatalogueResponse '/products' 200 '(?s)^(?!.*Test gauge).*Steel ruler'
+Test-CatalogueResponse '/products' 200 '(?s)^(?!.*Test gauge).*Safety glasses'

@@ -33,7 +33,7 @@ function Test-CataloguePage($path, $status, $pattern, $form = $null) {
     Write-Output "$status /products$path"
 }
 
-Test-CataloguePage "" 200 "Steel ruler"
+Test-CataloguePage "" 200 "Safety glasses"
 Test-CataloguePage "/new" 200 'name="_action" value="form\.submit\(true\)"'
 Test-CataloguePage "/new" 400 "." @{_action="save"}
 foreach ($action in "delete", "run", "save(1)", "form.submit(1)", "form.submit()", "input.save", "") {

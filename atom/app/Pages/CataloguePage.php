@@ -16,7 +16,7 @@ abstract class CataloguePage extends Page
     #[FromRoute]
     public ?int $id = null;
 
-    public function __construct(protected readonly Products $products) {}
+    public function __construct(protected readonly Products $store) {}
 
     public function template(): string
     {
@@ -25,6 +25,6 @@ abstract class CataloguePage extends Page
 
     protected function product(): object
     {
-        return $this->products->find($this->id) ?? $this->notFound("Product not found.");
+        return $this->store->find($this->id) ?? $this->notFound("Product not found.");
     }
 }

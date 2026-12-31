@@ -2,26 +2,13 @@
 
 declare(strict_types=1);
 
-use App\Pages\ProductFormPage;
-use App\Pages\ProductsPage;
 use Atom\Laravel\AtomAssets;
-use Illuminate\Support\Facades\Route;
-use CatalogueData\Products;
+use Atom\Laravel\PageRoutes;
 
 AtomAssets::routes();
-view()->addNamespace("catalogue", \CatalogueData\Catalogue::TEMPLATES);
 
+$directories = [app_path("Pages")];
 if (getenv("ATOM_BROWSER_TESTS") === "1" && PHP_SAPI === "cli-server") {
-    require_once dirname(__DIR__) . "/tests/state/Laravel.php";
-    Route::match(["GET", "POST"], "/browser-state", static fn () => new \BrowserTests\Laravel\StatePage());
+    $directories[] = base_path("tests/state");
 }
-
-Route::get("/", static fn (Products $products) => new ProductsPage($products))->name("home");
-Route::prefix("products")->group(static function (): void {
-    Route::get("/", static fn (Products $products) => new ProductsPage($products));
-    Route::match(["GET", "POST"], "/new", static fn (Products $products) => new ProductFormPage($products));
-    Route::match(["GET", "POST"], "/{id}/{operation}", static function (Products $store, int $id, string $operation) {
-        $product = $store->find($id) ?? abort(404);
-        return $operation === "edit" ? new ProductFormPage($store, $product) : new ProductsPage($store, $product);
-    })->whereNumber("id")->whereIn("operation", ["edit", "delete"]);
-});
+PageRoutes::discover(...$directories);

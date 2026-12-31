@@ -1,6 +1,11 @@
 atom:
+    page_directories: ['%kernel.project_dir%/src/Page']
     directory: !php/const CatalogueData\Catalogue::TEMPLATES
     component_directory: !php/const CatalogueData\Catalogue::COMPONENTS
     strict_components: true
     components:
         CatalogueLayout: App\View\CatalogueLayout
+
+when@browser:
+    atom:
+        page_directories: ['%kernel.project_dir%/tests/Pages']

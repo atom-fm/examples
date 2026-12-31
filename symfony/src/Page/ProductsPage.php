@@ -7,29 +7,32 @@ namespace App\Page;
 use CatalogueData\Product;
 use Atom\Page\ActionResult;
 use Atom\Page\PageAction;
-use Atom\Page\Uri;
-use Atom\Symfony\Page;
-use CatalogueData\Products;
+use Atom\Page\PageRoute;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use CatalogueData\BrowsesProducts;
+use CatalogueData\ProductFilters;
 
-final class ProductsPage extends Page
+#[PageRoute("/", name: "home")]
+#[PageRoute("/products", name: "products")]
+#[PageRoute("/products/{id}/delete", name: "product_delete")]
+final class ProductsPage extends CataloguePage
 {
-    public const string TEMPLATE = "ProductsPage";
+    use BrowsesProducts;
 
-    #[Uri("id")]
-    public readonly ?int $productId;
+    public readonly ProductFilters $form;
 
-    public function __construct(
-        public readonly Products $products,
-        public readonly ?Product $deleteProduct,
-    ) {
-        $this->productId = $deleteProduct?->id;
+    public readonly ?Product $deleteProduct;
+
+    public function init(): void
+    {
+        $this->deleteProduct = $this->id === null ? null : $this->product();
+        $this->loadProducts($this->store->all());
     }
 
     #[PageAction]
     public function delete(): ActionResult
     {
-        $this->products->delete($this->productId ?? throw new NotFoundHttpException("Product not found."));
+        $this->store->delete($this->deleteProduct?->id ?? throw new NotFoundHttpException("Product not found."));
         return ActionResult::saved("Product deleted from the catalogue.", "/products");
     }
 }

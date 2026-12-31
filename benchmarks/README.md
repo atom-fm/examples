@@ -20,10 +20,10 @@ The optional arguments are measured cycles, rounds and warmup cycles, in that or
 
 Each round starts a separate PHP development server per application on loopback with a fresh temporary SQLite database and a new cookie jar. Only one server and one request run at a time. Each round shifts the starting app by three positions. In seven rounds each app occupies each position once. The runner requests production mode, disables debug, enables CLI OPcache and disables JIT. It uses the installed apps as configured, without framework-specific build or cache optimizations.
 
-Each cycle uses the two sample products. It measures the following in order.
+Each cycle uses nine sample products. It measures the following in order.
 
-1. List products with GET /products. Check both products, the edit link and the current price.
-2. Open GET /products/1/edit. Check the price and read the CSRF token.
+1. List products with GET /products. Check the two newest products, the edit link and the current price.
+2. Open GET /products/9/edit. Check the price and read the CSRF token.
 3. Submit an invalid price to the edit URL. Require 422, the retained input and validation markup.
 4. Submit a valid edit using the returned token. Alternate between 12.03 and 17.49, requiring a 303 redirect to /products.
 5. Follow the redirect outside the timings to verify the saved price and consume the flash message.

@@ -2,37 +2,40 @@
 
 declare(strict_types=1);
 
-namespace Catalogue;
+namespace Catalogue\Pages;
 
 use Atom\Page\ActionResult;
 use Atom\Page\PageAction;
-use Atom\Page\Uri;
-use CatalogueData\Products;
+use Atom\Page\PageRoute;
+use Yii;
 use CHttpException;
+use CatalogueData\BrowsesProducts;
+use CatalogueData\ProductFilters;
 
+#[PageRoute("/", name: "home")]
+#[PageRoute("/products", name: "products")]
+#[PageRoute("/products/{id}/delete", name: "products.delete")]
 final class ProductsPage extends CataloguePage
 {
-    #[Uri("id")]
-    public ?int $productId = null;
+    use BrowsesProducts;
+
+    public readonly ProductFilters $form;
 
     public readonly ?object $deleteProduct;
 
-    public function run(?int $id = null): void
+    public function init(): void
     {
-        $this->products = new Products();
-        if ($this->id === "delete") {
-            $this->productId = $id ?? throw new CHttpException(400, "Missing product ID.");
-        }
+        parent::init();
         $this->deleteProduct = $this->productId === null ? null : $this->product($this->productId);
-        $this->controller->pageTitle = "Product catalogue";
-        $this->respond("ProductsPage");
+        $this->loadProducts($this->store->all());
+        Yii::app()->controller->pageTitle = "Product catalogue";
     }
 
     #[PageAction]
     public function delete(): ActionResult
     {
         $id = $this->productId ?? throw new CHttpException(400, "Missing product ID.");
-        $this->products->delete($id);
+        $this->store->delete($id);
         return ActionResult::saved("Product deleted from the catalogue.", "/products");
     }
 }

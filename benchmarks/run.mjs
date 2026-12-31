@@ -27,7 +27,7 @@ export const metadata = { version, sqlite, opcache, platform: process.platform, 
     node: process.version, cycles, rounds, warmup, started: new Date().toISOString() };
 
 const results = join(root, "benchmarks/results.json");
-const edit = "/products/1/edit";
+const edit = "/products/9/edit";
 
 function field(html, name) {
     const input = html.match(/<input\b[^>]*>/gi)?.find(tag => tag.includes('name="' + name + '"'));
@@ -67,14 +67,14 @@ function client(origin) {
 async function cycle(get, app, price, next, file) {
     const list = await get("/products", 200);
     assert(existsSync(file), "The application did not use the isolated database");
-    for (const expected of ["Product catalogue", "Steel ruler", "Claw hammer", "$" + price, edit])
+    for (const expected of ["Product catalogue", "Safety glasses", "Wood mallet", "$" + price, edit])
         assert(list.html.includes(expected), "Missing " + expected);
     const form = await get(edit, 200);
     assert.equal(field(form.html, "price"), price);
     const csrf = app === "laravel" ? "_token" : "_csrf";
     const submit = (html, amount) => new URLSearchParams({
-        [csrf]: field(html, csrf), _action: "form.submit(true)", name: "Steel ruler",
-        description: "30 cm workshop ruler", price: amount,
+        [csrf]: field(html, csrf), _action: "form.submit(true)", name: "Safety glasses",
+        description: "Clear impact-resistant lenses", price: amount,
     });
     const invalid = await get(edit, 422, submit(form.html, "bad"));
     assert.equal(field(invalid.html, "price"), "bad");
@@ -112,7 +112,7 @@ export async function run(app, round, cwd = join(root, app)) {
             });
         });
         const get = client(origin);
-        let price = "8.95";
+        let price = "6.50";
         for (let i = 0; i < warmup + cycles; i++) {
             const next = i % 2 ? "17.49" : "12.03";
             const times = await cycle(get, app, price, next, env.CATALOGUE_DATABASE);

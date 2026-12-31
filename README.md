@@ -11,8 +11,8 @@ All seven apps share the same product list, edit form and SQLite repository. The
 | Framework and setup | Edit page |
 | --- | --- |
 | [Atom 0.6](atom/) | [ProductFormPage.php](atom/app/Pages/ProductFormPage.php) |
-| [Yii 1.1](yii1/) | [ProductFormPage.php](yii1/src/ProductFormPage.php) |
-| [Yii 2](yii2/) | [ProductFormPage.php](yii2/src/ProductFormPage.php) |
+| [Yii 1.1](yii1/) | [ProductFormPage.php](yii1/src/Pages/ProductFormPage.php) |
+| [Yii 2](yii2/) | [ProductFormPage.php](yii2/src/Pages/ProductFormPage.php) |
 | [Yii 3](yii3/) | [ProductFormPage.php](yii3/src/Web/Catalogue/ProductFormPage.php) |
 | [Symfony 7.4](symfony/) | [ProductFormPage.php](symfony/src/Page/ProductFormPage.php) |
 | [Laravel 12](laravel/) | [ProductFormPage.php](laravel/app/Pages/ProductFormPage.php) |
@@ -34,6 +34,14 @@ composer demo
 Open [the catalogue](http://127.0.0.1:8080/products).
 Run one demo at a time on port 8080. Stop it with Ctrl+C.
 The setup scripts create local configuration where needed and preserve existing keys.
+
+## How the list follows the URL
+
+Open [the second page sorted by price](http://127.0.0.1:8080/products?sort=price&page=2). Search for "steel" and click **Apply**. The list returns to page one and the URL becomes `/products?q=steel&sort=price`. Copy that URL into another tab or press Back to restore the previous view.
+
+Each app discovers PHP pages with `#[PageRoute]` attributes. Compare [Atom](atom/app/Pages/ProductsPage.php) with [Yii 2](yii2/src/Pages/ProductsPage.php). Both use [BrowsesProducts](packages/catalogue/src/BrowsesProducts.php) to map `q`, `sort` and `page` to PHP properties with `#[Uri]`. Actions change those properties and Atom Client updates the address bar while MorphDOM updates the list. With JavaScript disabled, the server redirects to the updated URL.
+
+[ProductList](packages/catalogue/src/ProductList.php) searches names and descriptions, sorts by newest, name or price, and shows six products per page. Existing databases keep their contents. Add more products if you have fewer than seven and want to try pagination.
 
 ## How the templates work
 
@@ -104,7 +112,7 @@ Keep the repository layout intact when working from a checkout. Each CI download
 
 To export one app from a checkout, run `node tools/export.mjs yii2 dist/yii2` with Node.js 22, Git and Composer. Use a new output directory. The exporter copies tracked sources, bundles the package and adjusts the lockfile. CI installs and tests a separate copy before uploading the clean download.
 
-The first catalogue request creates a local `storage/catalogue.sqlite` outside the public directory and inserts two sample products. Changes persist across browser sessions and server restarts. Clearing all products leaves an empty catalogue. To start fresh, stop the server and move the file aside.
+The first catalogue request creates a local `storage/catalogue.sqlite` outside the public directory and inserts nine sample products. Changes persist across browser sessions and server restarts. Clearing all products leaves an empty catalogue. To start fresh, stop the server and move the file aside.
 
 Upgrading an existing example? Stop the server and move `catalogue/products.sqlite` to `storage/catalogue.sqlite` before the first request. Keep a backup and avoid overwriting an existing database.
 
@@ -127,6 +135,6 @@ npm test -- yii2
 
 Use the folder name to select an app, or run `npm test` after installing all seven.
 On Windows, if PHP uses a batch wrapper, set `$env:PHP_BINARY = php -r 'echo PHP_BINARY;'` in PowerShell.
-The runner starts temporary servers, uses isolated databases and exercises validation, navigation, nested actions, state restoration and MorphDOM.
+The runner starts temporary servers, uses isolated databases and exercises filtering, sorting, pagination, browser history, validation, navigation, nested actions, state restoration and MorphDOM.
 
 See [LICENSE](LICENSE) and the [Yii application license](yii3/LICENSE-YII.md).

@@ -4,29 +4,31 @@ declare(strict_types=1);
 
 namespace App\Page;
 
-use CatalogueData\Product;
-use Atom\Page\Uri;
-use Atom\Symfony\Page;
+use Atom\Page\PageRoute;
 use CatalogueData\Products;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
-final class ProductFormPage extends Page
+#[PageRoute("/products/new", name: "product_new")]
+#[PageRoute("/products/{id}/edit", name: "product_edit")]
+final class ProductFormPage extends CataloguePage
 {
-    public const string TEMPLATE = "ProductFormPage";
-
-    #[Uri("id")]
-    public readonly ?int $productId;
-
     public readonly string $title;
     public readonly ProductForm $form;
 
-    public function __construct(
-        Products $products,
-        ?Product $product,
-        ValidatorInterface $validator,
-    ) {
-        $this->productId = $product?->id;
+    public function __construct(Products $store, private readonly ValidatorInterface $validator)
+    {
+        parent::__construct($store);
+    }
+
+    public function template(): string
+    {
+        return \CatalogueData\Catalogue::TEMPLATES . "/ProductFormPage.atom.html";
+    }
+
+    public function init(): void
+    {
+        $product = $this->id === null ? null : $this->product();
         $this->title = $product === null ? "Add product" : "Edit product";
-        $this->form = new ProductForm($products, $product, $validator);
+        $this->form = new ProductForm($this->store, $product, $this->validator);
     }
 }

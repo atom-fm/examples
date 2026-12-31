@@ -64,7 +64,7 @@ async function run(app) {
                 }
             });
         });
-        for (const test of ["state.test.mjs", "catalogue.test.mjs"]) {
+        for (const test of ["state.test.mjs", "catalogue-uri.test.mjs", "catalogue.test.mjs"]) {
             const args = [test, origin];
             const child = spawn(process.execPath, args, {
                 cwd: client, stdio: "inherit", windowsHide: true,

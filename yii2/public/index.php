@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Catalogue\CatalogueLayout;
 use Atom\Yii2\AtomViewRenderer;
+use Atom\Yii2\PageBootstrap;
 use yii\web\Application;
 
 require dirname(__DIR__) . "/vendor/autoload.php";
@@ -15,11 +16,25 @@ if (PHP_SAPI === "cli-server") {
         return false;
     }
 }
+$bootstrap = [[
+    "class" => PageBootstrap::class,
+    "directory" => "@app/src/Pages",
+    "templateDirectory" => \CatalogueData\Catalogue::TEMPLATES,
+]];
+
+if (getenv("ATOM_BROWSER_TESTS") === "1" && PHP_SAPI === "cli-server") {
+    $bootstrap[] = [
+        "class" => PageBootstrap::class,
+        "controllerId" => "browser-test",
+        "directory" => dirname(__DIR__) . "/tests/state",
+        "templateDirectory" => dirname(__DIR__) . "/tests/state",
+    ];
+}
+
 (new Application([
     "id" => "yii2-catalogue",
     "basePath" => dirname(__DIR__),
-    "controllerNamespace" => "Catalogue",
-    "defaultRoute" => "product/index",
+    "bootstrap" => $bootstrap,
     "layout" => "main.php",
     "components" => [
         "request" => [
@@ -42,15 +57,6 @@ if (PHP_SAPI === "cli-server") {
             "enablePrettyUrl" => true,
             "showScriptName" => false,
             "enableStrictParsing" => true,
-            "rules" => [
-                ...(getenv("ATOM_BROWSER_TESTS") === "1" && PHP_SAPI === "cli-server"
-                    ? ["GET,POST browser-state" => "product/browser-state"] : []),
-                "GET " => "product/index",
-                "GET products" => "product/index",
-                "GET,POST products/new" => "product/new",
-                "GET,POST products/<id:\d+>/edit" => "product/edit",
-                "GET,POST products/<id:\d+>/delete" => "product/delete",
-            ],
         ],
     ],
 ]))->run();
