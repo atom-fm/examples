@@ -1,3 +1,4 @@
+import { prepareCache } from "./cache.mjs";
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -11,7 +12,11 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 export const apps = ["atom", "yii1", "yii2", "yii3", "symfony", "laravel", "slim"];
 export const php = process.env.PHP_BINARY || "php";
-const [cycles = 20, rounds = 7, warmup = 5] = process.argv.slice(2).map(Number);
+const args = process.argv.slice(2);
+const option = args.find(arg => arg.startsWith("--profile="));
+const profile = option?.slice("--profile=".length) ?? "standard";
+assert(["standard", "production", "both"].includes(profile), "Use --profile=standard, production or both");
+const [cycles = 20, rounds = 7, warmup = 5] = args.filter(arg => arg !== option).map(Number);
 for (const n of [cycles, rounds, warmup]) assert(Number.isSafeInteger(n) && n > 0, "Use positive integers");
 const flags = ["-d", "variables_order=EGPCS", "-d", "opcache.enable_cli=1", "-d", "opcache.jit=off",
     "-d", "opcache.file_update_protection=0", "-d", "display_errors=0"];
@@ -26,7 +31,6 @@ assert(opcache && !xdebug, "Enable OPcache and disable Xdebug for comparable res
 export const metadata = { version, sqlite, opcache, platform: process.platform, cpu: cpus()[0].model.trim(),
     node: process.version, cycles, rounds, warmup, started: new Date().toISOString() };
 
-const results = join(root, "benchmarks/results.json");
 const edit = "/products/9/edit";
 
 function field(html, name) {
@@ -87,7 +91,7 @@ async function cycle(get, app, price, next, file) {
     return { list: list.ms, edit: form.ms, invalid: invalid.ms, save: save.ms };
 }
 
-export async function run(app, round, cwd = join(root, app)) {
+export async function run(app, round, cwd = join(root, app), mode = "standard") {
     const samples = [];
     const dir = mkdtempSync(join(tmpdir(), "atom-bench-"));
     const secret = randomBytes(32);
@@ -96,10 +100,12 @@ export async function run(app, round, cwd = join(root, app)) {
         APP_KEY: "base64:" + secret.toString("base64"), SESSION_DRIVER: "file", CACHE_STORE: "file",
         CATALOGUE_DATABASE: join(dir, "catalogue.sqlite"), ATOM_BROWSER_TESTS: "0" };
     delete env.PHP_CLI_SERVER_WORKERS;
-    const server = spawn(php, [...flags, "-d", "session.save_path=" + dir, "-S", "127.0.0.1:0", "-t", "public", "public/index.php"],
-        { cwd, env, windowsHide: true, stdio: ["ignore", "ignore", "pipe"] });
+    let cache, server;
     let log = "";
     try {
+        cache = prepareCache(app, mode, cwd, dir, env, php, flags);
+        server = spawn(php, [...flags, "-d", "session.save_path=" + dir, "-S", "127.0.0.1:0", "-t", "public", "public/index.php"],
+            { cwd, env, windowsHide: true, stdio: ["ignore", "ignore", "pipe"] });
         const origin = await new Promise((resolve, reject) => {
             const timer = setTimeout(() => reject(Error("Startup timed out")), 10000);
             timer.unref();
@@ -112,35 +118,49 @@ export async function run(app, round, cwd = join(root, app)) {
             });
         });
         const get = client(origin);
+        let checkCache;
         let price = "6.50";
         for (let i = 0; i < warmup + cycles; i++) {
             const next = i % 2 ? "17.49" : "12.03";
+            if (i === warmup) checkCache = cache.verify();
             const times = await cycle(get, app, price, next, env.CATALOGUE_DATABASE);
             if (i >= warmup) samples.push({ app, round, ...times });
             price = next;
         }
-        console.log("Round", round, app, "OK");
+        checkCache?.();
+        console.log("Round", round, mode, app, "OK");
         return samples;
     } catch (error) {
         console.error(app, log.slice(-1200));
         throw error;
     } finally {
-        if (server.pid && server.exitCode === null && server.signalCode === null) {
+        if (server?.pid && server.exitCode === null && server.signalCode === null) {
             const stopped = once(server, "exit");
             server.kill();
             await stopped;
         }
+        cache?.cleanup();
         rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
     }
 }
 
 if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-    const samples = [];
+    const profiles = profile === "both" ? ["standard", "production"] : [profile];
+    const samples = Object.fromEntries(profiles.map(mode => [mode, []]));
     console.log(metadata);
     for (let r = 0; r < rounds; r++) {
         const offset = (r * 3) % apps.length;
-        for (const app of [...apps.slice(offset), ...apps.slice(0, offset)]) samples.push(...await run(app, r + 1));
+        const order = [...apps.slice(offset), ...apps.slice(0, offset)];
+        for (const [index, app] of order.entries()) {
+            for (const mode of (r + index) % 2 ? [...profiles].reverse() : profiles) {
+                samples[mode].push(...await run(app, r + 1, undefined, mode));
+            }
+        }
     }
-    writeFileSync(results, JSON.stringify({ metadata, samples }, null, 2) + "\n");
-    execFileSync(process.execPath, [join(root, "benchmarks/report.mjs"), results], { stdio: "inherit" });
+    for (const mode of profiles) {
+        const results = join(root, "benchmarks", option ? "results-" + mode + ".json" : "results.json");
+        writeFileSync(results, JSON.stringify({ metadata: { ...metadata, profile: mode }, samples: samples[mode] }, null, 2) + "\n");
+        const compare = profile === "both" && mode === "production" ? [join(root, "benchmarks/results-standard.json")] : [];
+        execFileSync(process.execPath, [join(root, "benchmarks/report.mjs"), results, ...compare], { stdio: "inherit" });
+    }
 }

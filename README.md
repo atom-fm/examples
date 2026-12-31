@@ -120,7 +120,7 @@ Set `CATALOGUE_DATABASE` to an absolute SQLite file path before starting the ser
 
 ## HTTP benchmark
 
-After installing all seven apps, run `node benchmarks/run.mjs` to compare the shared catalogue. See the [methodology](benchmarks/README.md) and a [local comparison](benchmarks/comparison.md).
+After installing all seven apps, run `node benchmarks/run.mjs` for the standard profile or `node benchmarks/run.mjs --profile=both` to compare standard and production caches. See the [methodology](benchmarks/README.md) and a [local comparison](benchmarks/comparison.md).
 
 ## Browser tests
 

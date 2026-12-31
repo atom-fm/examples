@@ -2,23 +2,36 @@
 
 Use a full checkout with PHP 8.4, OPcache, PDO SQLite, Intl, Mbstring, Composer 2 and Node 22. Run Composer install in each of the seven app directories with its checked-in lockfile. Keep the local catalogue package in place. Stop other workloads before measuring.
 
-From the repository root run
+Use the same Composer settings for every app. Run `composer dump-autoload -o --no-plugins --no-scripts` in each app directory before timing. On Windows with a batch wrapper, set `$env:PHP_BINARY = php -r "echo PHP_BINARY;"` in PowerShell.
+
+## Profiles
+
+Run both profiles from the repository root to compare them in one session.
 
 ```sh
-node benchmarks/run.mjs
+node benchmarks/run.mjs --profile=both
 ```
 
-On Windows with a batch wrapper, set the executable path in PowerShell first.
+| App | Standard | Production |
+| --- | --- | --- |
+| Atom | Live page discovery | Native page route cache |
+| Yii 1, Yii 2, Yii 3, Slim | Live page discovery | Shared compiled page cache |
+| Laravel | Live page discovery and configuration | Artisan route and configuration caches |
+| Symfony | Compiled production container and router | Same, as a control |
 
-```powershell
-$env:PHP_BINARY = php -r "echo PHP_BINARY;"
+The shared cache requires cache-aware versions of `atom-fm/page` and the four adapters. The runner checks for the cache after warmup and rejects a run if it is missing or rewritten during measurement. Native Atom uses its fixed `storage/page-routes.php` path. Use a dedicated checkout with no existing Atom route cache and no other servers running. The runner removes its temporary caches on exit. Laravel uses isolated cache paths for both profiles.
+
+Use `--profile=standard` or `--profile=production` to run one profile. The optional positional arguments are measured cycles, rounds and warmup cycles. Defaults are `20 7 5`. A quick check is `node benchmarks/run.mjs 1 1 1 --profile=both`. The runner alternates profile order within each round and writes `results-standard.json` and `results-production.json` in the benchmark directory. To reprint the comparison, run
+
+```sh
+node benchmarks/report.mjs benchmarks/results-production.json benchmarks/results-standard.json
 ```
 
-The optional arguments are measured cycles, rounds and warmup cycles, in that order. A quick functional check is `node benchmarks/run.mjs 1 1 1`. Defaults are `20 7 5`. Every completed run replaces `benchmarks/results.json`. Run `node benchmarks/report.mjs` to print the latest results, or pass it a saved JSON filename. The runner needs no browser or npm packages.
+Omitting the profile retains the original standard command and output path, `benchmarks/results.json`.
 
 ## Workload
 
-Each round starts a separate PHP development server per application on loopback with a fresh temporary SQLite database and a new cookie jar. Only one server and one request run at a time. Each round shifts the starting app by three positions. In seven rounds each app occupies each position once. The runner requests production mode, disables debug, enables CLI OPcache and disables JIT. It uses the installed apps as configured, without framework-specific build or cache optimizations.
+Each round starts a separate PHP development server per application on loopback with a fresh temporary SQLite database and a new cookie jar. Only one server and one request run at a time. Each round shifts the starting app by three positions. In seven rounds each app occupies each position once. The runner requests production mode, disables debug, enables CLI OPcache and disables JIT. Cache preparation and warmup are excluded from the timings.
 
 Each cycle uses nine sample products. It measures the following in order.
 
@@ -51,4 +64,4 @@ The arguments are measured cycles, rounds and warmup cycles. Six rounds balance 
 
 The probes subtract nested measured calls from parent stages. The Composer lookup timer covers `findFile`. Other autoload time includes Composer class loading and Yii's own autoloader. The template parser, renderer and PDO probes cover the same package methods in both applications. Framework-specific categories group different methods doing related work and may include uninstrumented calls. The diagnostic table shows inclusive timings and lookup counts separately. For example, component definition time already includes class loading. Do not add it to the autoload rows.
 
-Local filesystem speed, path lengths, cache state and background work can change these results. Use comparisons within a run. Temporary copies can differ materially from the original checkout. The examples use the same environment as the seven-app benchmark (`APP_ENV=prod`). Native Atom checks for `production` to read a generated page route cache. No route cache was built for this comparison.
+Local filesystem speed, path lengths, cache state and background work can change these results. Use comparisons within a run. Temporary copies can differ materially from the original checkout. The examples use the same environment as the seven-app benchmark (`APP_ENV=prod`). Native Atom accepts both `prod` and `production` for its route cache. No route cache was built for this comparison.
