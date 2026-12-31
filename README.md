@@ -118,14 +118,6 @@ Upgrading an existing example? Stop the server and move `catalogue/products.sqli
 
 Set `CATALOGUE_DATABASE` to an absolute SQLite file path before starting the server to use another database. The examples leave previous session data and the old Yii 3 and Symfony databases untouched. To reuse a compatible existing product table, point this variable at a copy of the old database. After upgrading Symfony from the Doctrine example, move any old generated containers out of `var/cache` before installing.
 
-## HTTP benchmark
-
-After installing all seven apps, run `node benchmarks/run.mjs` for the standard profile or `node benchmarks/run.mjs --profile=both` to compare standard and production caches. See the [methodology](benchmarks/README.md) and a [local comparison](benchmarks/comparison.md).
-
-To measure native Atom's signed, encrypted and session-backed snapshots, run
-`node benchmarks/view-state.mjs`. The [view state benchmark](benchmarks/README.md#view-state)
-requires only the Atom example and the shared catalogue.
-
 ## Browser tests
 
 From a repository checkout, install the app dependencies as above. Use Node.js 22 for the test runner.

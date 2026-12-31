@@ -9,7 +9,8 @@ import { cpus, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../", import.meta.url));
+const here = fileURLToPath(new URL(".", import.meta.url));
+const root = resolve(here, "../..");
 export const apps = ["atom", "yii1", "yii2", "yii3", "symfony", "laravel", "slim"];
 export const php = process.env.PHP_BINARY || "php";
 const args = process.argv.slice(2);
@@ -162,9 +163,9 @@ if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
         }
     }
     for (const mode of profiles) {
-        const results = join(root, "benchmarks", option ? "results-" + mode + ".json" : "results.json");
+        const results = join(here, option ? "results-" + mode + ".json" : "results.json");
         writeFileSync(results, JSON.stringify({ metadata: { ...metadata, profile: mode }, samples: samples[mode] }, null, 2) + "\n");
-        const compare = profile === "both" && mode === "production" ? [join(root, "benchmarks/results-standard.json")] : [];
-        execFileSync(process.execPath, [join(root, "benchmarks/report.mjs"), results, ...compare], { stdio: "inherit" });
+        const compare = profile === "both" && mode === "production" ? [join(here, "results-standard.json")] : [];
+        execFileSync(process.execPath, [join(here, "report.mjs"), results, ...compare], { stdio: "inherit" });
     }
 }

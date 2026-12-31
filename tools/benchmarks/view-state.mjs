@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { metadata, php, run } from "./run.mjs";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
-const source = join(here, "..", "atom");
+const source = join(here, "../..", "atom");
 const sizes = [1, 8, 32, 128];
 const variants = [
     ["signed", "page", "0", "s1."],
@@ -18,7 +18,7 @@ const variants = [
 ];
 const [cycles = 12, rounds = 4, warmup = 16] = process.argv.slice(2).map(Number);
 assert(process.argv.length <= 5 && [cycles, rounds, warmup].every(n => Number.isSafeInteger(n) && n > 0),
-    "Usage: node benchmarks/view-state.mjs [cycles] [rounds] [warmup]");
+    "Usage: node tools/benchmarks/view-state.mjs [cycles] [rounds] [warmup]");
 assert(warmup >= 16, "Two snapshots per cycle require at least 16 warmups to fill history.");
 const measurements = { ...metadata, cycles, rounds, warmup, profile: "production", sizes, maxCount: 32, maxBytes: 1048576 };
 
