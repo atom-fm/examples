@@ -13,8 +13,8 @@ All seven apps share the same product list, edit form and SQLite repository. The
 | [Atom 0.6](atom/) | [ProductFormPage.php](atom/app/Pages/ProductFormPage.php) |
 | [Yii 1.1](yii1/) | [ProductFormPage.php](yii1/src/Pages/ProductFormPage.php) |
 | [Yii 2](yii2/) | [ProductFormPage.php](yii2/src/Pages/ProductFormPage.php) |
-| [Yii 3](yii3/) | [ProductFormPage.php](yii3/src/Web/Catalogue/ProductFormPage.php) |
-| [Symfony 7.4](symfony/) | [ProductFormPage.php](symfony/src/Page/ProductFormPage.php) |
+| [Yii 3](yii3/) | [ProductFormPage.php](yii3/src/Pages/ProductFormPage.php) |
+| [Symfony 7.4](symfony/) | [ProductFormPage.php](symfony/src/Pages/ProductFormPage.php) |
 | [Laravel 12](laravel/) | [ProductFormPage.php](laravel/app/Pages/ProductFormPage.php) |
 | [Slim 4](slim/) | [ProductFormPage.php](slim/app/Pages/ProductFormPage.php) |
 
@@ -34,6 +34,19 @@ composer demo
 Open [the catalogue](http://127.0.0.1:8080/products).
 Run one demo at a time on port 8080. Stop it with Ctrl+C.
 The setup scripts create local configuration where needed and preserve existing keys.
+
+## Where to find the code
+
+Start in `app/` for Atom, Laravel and Slim or `src/` for Yii and Symfony.
+
+| Directory | What to look for |
+| --- | --- |
+| `Pages/` | `ProductsPage` and `ProductFormPage` declare routes and initialize page data. |
+| `Forms/` | `ProductForm` validates and saves edits. |
+| `Models/` | Yii 1, Yii 3 and Symfony keep a separate `ProductInput` here. |
+| `Components/` | `CatalogueLayout.php` and its matching template wrap the catalogue. |
+
+The catalogue pages use attributes from `Atom\Page`, including `#[PageRoute]` and `#[FromRoute]`. A page named `ProductsPage` renders [ProductsPage.atom.html](packages/catalogue/templates/ProductsPage.atom.html). The six adapters use the configured template directory. [Native Atom](atom/app/Pages/CataloguePage.php) applies the same naming rule in the base page because the templates live outside the app.
 
 ## How the list follows the URL
 
@@ -72,7 +85,7 @@ The [edit template](packages/catalogue/templates/ProductFormPage.atom.html) conn
 
 - `:model` evaluates a PHP expression. The form reads values and errors from the page's form object.
 - `csrf` includes the token the server checks on submission.
-- `form.submit(true)` tells [Atom Page](https://github.com/atom-fm/page) to call the form's `#[PageAction]` method with a boolean argument. In the [Yii 2 form](yii2/src/ProductForm.php), Yii validates the fields and the method saves only when validation succeeds and `$commit` is true.
+- `form.submit(true)` tells [Atom Page](https://github.com/atom-fm/page) to call the form's `#[PageAction]` method with a boolean argument. In the [Yii 2 form](yii2/src/Forms/ProductForm.php), Yii validates the fields and the method saves only when validation succeeds and `$commit` is true.
 
 ~~~mermaid
 sequenceDiagram
@@ -102,7 +115,7 @@ sequenceDiagram
 - [Symfony UX Live Components](https://symfony.com/bundles/ux-live-component/current/index.html) shows how PHP component actions and Twig templates work together in Symfony.
 - [htmx](https://htmx.org/docs/) uses HTML attributes to request server-rendered content and choose where it goes.
 
-These examples explore how much of the same UI and interaction code can travel between PHP frameworks. You can compare the [native Atom form](atom/app/Pages/ProductForm.php) with the [Yii 2 form](yii2/src/ProductForm.php) while keeping the template and database unchanged.
+These examples explore how much of the same UI and interaction code can travel between PHP frameworks. You can compare the [native Atom form](atom/app/Forms/ProductForm.php) with the [Yii 2 form](yii2/src/Forms/ProductForm.php) while keeping the template and database unchanged.
 
 ## Shared catalogue
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Pages;
 
+use App\Forms\ProductForm;
 use Atom\Page\FormModel;
 use Atom\Page\PageRoute;
 

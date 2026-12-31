@@ -19,6 +19,6 @@ The [catalogue package](../packages/catalogue/) supplies the data access code, h
 
 ## Follow a request
 
-Start with the [page](src/Pages/ProductFormPage.php) and the [template](../packages/catalogue/templates/ProductFormPage.atom.html). The [form](src/ProductForm.php) lists the writable fields and defines Yii validation rules. The Yii 2 adapter checks CSRF through Yii, binds the submitted fields and invokes the form action. Atom Client uses MorphDOM to update the page.
+Start with the [page](src/Pages/ProductFormPage.php) and the [template](../packages/catalogue/templates/ProductFormPage.atom.html). The [form](src/Forms/ProductForm.php) lists the writable fields and defines Yii validation rules. The Yii 2 adapter checks CSRF through Yii, binds the submitted fields and invokes the form action. Atom Client uses MorphDOM to update the page.
 
 The [browser suite](https://github.com/atom-fm/examples/tree/main/tests) also exercises nested state and session isolation.

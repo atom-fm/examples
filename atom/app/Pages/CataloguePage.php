@@ -6,7 +6,7 @@ namespace App\Pages;
 
 use CatalogueData\Catalogue;
 use CatalogueData\Products;
-use Atom\Hydrator\Attributes\FromRoute;
+use Atom\Page\FromRoute;
 use Atom\Page\Page;
 
 abstract class CataloguePage extends Page

@@ -87,6 +87,6 @@ if ($argv[1] === "atom") {
     instrument($lib . "yii2/src/Form.php", ["validate" => "validate"]);
     instrument($lib . "yii2/src/AtomViewRenderer.php", ["init" => "components"]);
     instrument($lib . "page/src/BoundForm.php", ["bind" => "bind"]);
-    instrument("src/ProductsPage.php", ["run" => "page"]);
-    instrument("src/ProductFormPage.php", ["run" => "page"]);
+    instrument("src/Pages/ProductsPage.php", ["init" => "page"]);
+    instrument("src/Pages/ProductFormPage.php", ["init" => "page"]);
 }

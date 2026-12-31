@@ -7,7 +7,7 @@ composer install
 composer demo
 ```
 
-Open the [product catalogue](http://127.0.0.1:8080/products). Try an invalid price, then correct it and save. The [page](app/Pages/ProductFormPage.php), [form](app/Workshop/ProductForm.php) and [template](../packages/catalogue/templates/ProductFormPage.atom.html) show how validation and saving work.
+Open the [product catalogue](http://127.0.0.1:8080/products). Try an invalid price, then correct it and save. The [page](app/Pages/ProductFormPage.php), [form](app/Forms/ProductForm.php) and [template](../packages/catalogue/templates/ProductFormPage.atom.html) show how validation and saving work.
 
 Try [page two sorted by price](http://127.0.0.1:8080/products?sort=price&page=2). Search for `steel`, apply the filter, then use Back. The [list page](app/Pages/ProductsPage.php) declares its routes and uses [shared actions](../packages/catalogue/src/BrowsesProducts.php) to keep the controls and URL in sync.
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App;
 
-use App\Components\Layout;
+use App\Components\CatalogueLayout;
 use Atom\Components\Components;
 use Atom\Di\ServiceProviderRegistry;
 use Atom\Integration\View\ComponentModule;
@@ -44,7 +44,7 @@ final class Application extends \Atom\Application
 
     protected function components(ComponentRegistry $components): void
     {
-        $components->register("CatalogueLayout", Layout::class)
+        $components->register("CatalogueLayout", CatalogueLayout::class)
             ->discover(\CatalogueData\Catalogue::COMPONENTS);
     }
 

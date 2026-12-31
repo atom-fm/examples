@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Atom\Yii1\AtomViewRenderer;
-use Catalogue\CatalogueLayout;
+use Catalogue\Components\CatalogueLayout;
 use Atom\Yii1\PageRoutes;
 
 if (PHP_SAPI === "cli-server") {

@@ -24,8 +24,7 @@
     },
     "autoload": {
         "psr-4": {
-            "App\\": "app/",
-            "Workshop\\": "app/Workshop/"
+            "App\\": "app/"
         }
     },
     "scripts": {

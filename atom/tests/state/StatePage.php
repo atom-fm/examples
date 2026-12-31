@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace BrowserTests;
 
-use App\Components\Layout;
+use App\Components\CatalogueLayout;
 use Atom\Page\Page;
 use Atom\Page\PageRoute;
 use Atom\Page\State;
@@ -13,7 +13,7 @@ use Atom\Session\SessionInterface;
 #[PageRoute("/browser-state")]
 final class StatePage extends Page
 {
-    public ?string $layout = Layout::class;
+    public ?string $layout = CatalogueLayout::class;
     public string $title = "State test";
 
     #[State]

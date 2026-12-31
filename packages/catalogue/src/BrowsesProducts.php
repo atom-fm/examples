@@ -21,11 +21,6 @@ trait BrowsesProducts
     public readonly array $sortOptions;
     public readonly ProductList $products;
 
-    public function template(): string
-    {
-        return Catalogue::TEMPLATES . "/ProductsPage.atom.html";
-    }
-
     protected function loadProducts(array $products): void
     {
         $this->sortOptions = ProductFilters::SORTS;

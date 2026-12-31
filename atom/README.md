@@ -17,10 +17,10 @@ The [catalogue package](../packages/catalogue/) supplies the data access code, h
 
 ## Follow the form submission
 
-1. [CatalogueServices](app/CatalogueServices.php) scopes the Products service to one request so the page and its form action share a SQLite connection. [Application](app/Application.php) registers page discovery, CSRF middleware, component resources and Atom Client. [Layout](app/Components/Layout.atom.html) loads MorphDOM and defines the update root.
+1. [CatalogueServices](app/CatalogueServices.php) scopes the Products service to one request so the page and its form action share a SQLite connection. [Application](app/Application.php) registers page discovery, CSRF middleware, component resources and Atom Client. [Layout](app/Components/CatalogueLayout.atom.html) loads MorphDOM and defines the update root.
 2. [ProductFormPage](app/Pages/ProductFormPage.php) declares both routes. The route ID selects the product on the server. The page initializes the form before Atom binds posted fields through `#[FormModel]`.
 3. The [shared template](../packages/catalogue/templates/ProductFormPage.atom.html) binds the model once. Each field uses its name for values and validation messages. The `csrf` attribute supplies the token.
-4. [ProductForm](app/Pages/ProductForm.php) validates the submitted fields. The nested action `form.submit(false)` validates without saving. The Save button calls `form.submit(true)`, which uses the injected [Products](../packages/catalogue/src/Products.php) service and returns a redirect with a flash message.
+4. [ProductForm](app/Forms/ProductForm.php) validates the submitted fields. The nested action `form.submit(false)` validates without saving. The Save button calls `form.submit(true)`, which uses the injected [Products](../packages/catalogue/src/Products.php) service and returns a redirect with a flash message.
 5. [ProductsPage](app/Pages/ProductsPage.php) renders the catalogue and handles delete confirmation.
 
 Compare the form with [Yii 2](https://github.com/atom-fm/examples/tree/main/yii2), [Yii 3](https://github.com/atom-fm/examples/tree/main/yii3) and [Symfony](https://github.com/atom-fm/examples/tree/main/symfony).

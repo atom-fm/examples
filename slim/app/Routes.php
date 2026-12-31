@@ -11,7 +11,7 @@ use Atom\Slim\PageRoutes;
 use DI\Container;
 use Slim\App;
 use Slim\Factory\AppFactory;
-use Workshop\CatalogueLayout;
+use App\Components\CatalogueLayout;
 
 final class Routes
 {

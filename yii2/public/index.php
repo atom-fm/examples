@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Catalogue\CatalogueLayout;
+use Catalogue\Components\CatalogueLayout;
 use Atom\Yii2\AtomViewRenderer;
 use Atom\Yii2\PageBootstrap;
 use yii\web\Application;
