@@ -7,13 +7,13 @@ namespace App\Tests\Pages;
 use Atom\Page\State;
 use Atom\Page\PageRoute;
 use Atom\Page\FromQuery;
-use Atom\Slim\RoutedPage;
+use Atom\Slim\Page;
 use BrowserTests\Draft;
 
 require_once __DIR__ . "/Draft.php";
 
-#[PageRoute("/browser-state", name: "browser_state")]
-final class StatePage extends RoutedPage
+#[PageRoute("/browser-state", name: "browser_state", title: "State")]
+final class StatePage extends Page
 {
     public bool $usesAssetBundle = false;
     public string $tokenField = "_csrf";
@@ -21,7 +21,7 @@ final class StatePage extends RoutedPage
     #[FromQuery]
     public int $workspace = 1;
 
-    public string $initialTitle;
+    public string $title;
 
     #[State]
     public readonly Draft $draft;
@@ -34,6 +34,6 @@ final class StatePage extends RoutedPage
     public function init(): void
     {
         $this->draft ??= new Draft();
-        $this->initialTitle = "Initial count " . $this->draft->item->count . " in workspace " . $this->workspace;
+        $this->title = "Initial count " . $this->draft->item->count . " in workspace " . $this->workspace;
     }
 }

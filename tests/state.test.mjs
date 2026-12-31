@@ -18,6 +18,9 @@ try {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await check(page, await page.goto(url), "empty-0-off");
+    if (process.env.ATOM_CHECK_PAGE_TITLE === "1") {
+        assert.match(await page.title(), /^Initial count 0 in workspace 1/);
+    }
 
     async function add(button, expression, expected) {
         await page.evaluate(() => {

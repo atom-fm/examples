@@ -7,10 +7,10 @@ namespace App\Forms;
 use CatalogueData\Products;
 use Atom\Page\ActionResult;
 use Atom\Page\PageAction;
-use Atom\Page\BoundForm;
+use Atom\Slim\Form;
 use CatalogueData\Price;
 
-final class ProductForm extends BoundForm
+final class ProductForm extends Form
 {
     public string $name;
     public string $description;

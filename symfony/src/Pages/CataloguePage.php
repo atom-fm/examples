@@ -6,11 +6,10 @@ namespace App\Pages;
 
 use CatalogueData\Product;
 use Atom\Page\FromRoute;
-use Atom\Symfony\RoutedPage;
+use Atom\Symfony\Page;
 use CatalogueData\Products;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-abstract class CataloguePage extends RoutedPage
+abstract class CataloguePage extends Page
 {
     #[FromRoute]
     public ?int $id = null;
@@ -19,6 +18,6 @@ abstract class CataloguePage extends RoutedPage
 
     protected function product(): Product
     {
-        return $this->store->find($this->id) ?? throw new NotFoundHttpException("Product not found.");
+        return $this->store->find($this->id) ?? $this->notFound("Product not found.");
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Catalogue\Components\CatalogueLayout;
 use Atom\Yii2\AtomViewRenderer;
 use Atom\Yii2\PageBootstrap;
+use CatalogueData\Products;
 use yii\web\Application;
 
 require dirname(__DIR__) . "/vendor/autoload.php";
@@ -35,6 +36,7 @@ if (getenv("ATOM_BROWSER_TESTS") === "1" && PHP_SAPI === "cli-server") {
     "id" => "yii2-catalogue",
     "basePath" => dirname(__DIR__),
     "bootstrap" => $bootstrap,
+    "container" => ["singletons" => [Products::class => Products::class]],
     "layout" => "main.php",
     "components" => [
         "request" => [

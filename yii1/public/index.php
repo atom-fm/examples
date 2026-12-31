@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
+use Atom\Di\Bindings;
+use Atom\Di\Injector;
 use Atom\Yii1\AtomViewRenderer;
-use Catalogue\Components\CatalogueLayout;
 use Atom\Yii1\PageRoutes;
+use Catalogue\Components\CatalogueLayout;
+use CatalogueData\Products;
 
 if (PHP_SAPI === "cli-server") {
     $path = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
@@ -22,11 +25,14 @@ if (PHP_SAPI === "cli-server" && getenv("ATOM_BROWSER_TESTS") === "1") {
     $directories[] = $root . "/tests/state";
 }
 $pages = PageRoutes::discover(...$directories);
+$bindings = Bindings::create();
+$bindings->type(Products::class)->singleton();
+$injector = Injector::create($bindings);
 
 Yii::createWebApplication([
     "id" => "yii1-catalogue",
     "basePath" => $root,
-    "controllerMap" => $pages->controllerMap(\CatalogueData\Catalogue::TEMPLATES),
+    "controllerMap" => $pages->controllerMap(\CatalogueData\Catalogue::TEMPLATES, $injector->get(...)),
     "components" => [
         "request" => [
             "scriptUrl" => "/index.php",

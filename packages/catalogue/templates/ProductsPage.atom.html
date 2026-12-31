@@ -1,5 +1,5 @@
-<CatalogueLayout title="Product catalogue">
-    <CatalogueHeader title="Product catalogue" description="Tools and everyday supplies for the workshop.">
+<CatalogueLayout :title="$this->pageTitle()">
+    <CatalogueHeader :title="$this->pageTitle()" description="Tools and everyday supplies for the workshop.">
         <Button href="/products/new" atom:navigate variant="primary">Add product</Button>
     </CatalogueHeader>
 

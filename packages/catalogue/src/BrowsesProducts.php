@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CatalogueData;
 
+use Atom\Page\FormModel;
 use Atom\Page\PageAction;
 use Atom\Page\Uri;
 
@@ -18,13 +19,16 @@ trait BrowsesProducts
     #[Uri]
     public int $page = 1;
 
+    #[FormModel]
+    public ProductFilters $filters;
+
     public readonly array $sortOptions;
     public readonly ProductList $products;
 
     protected function loadProducts(array $products): void
     {
         $this->sortOptions = ProductFilters::SORTS;
-        $this->form = new ProductFilters();
+        $this->filters = new ProductFilters();
         $this->search = trim($this->search);
         $this->sort = isset($this->sortOptions[$this->sort]) ? $this->sort : "newest";
         $this->products = new ProductList($products, $this->search, $this->sort, $this->page);
@@ -34,8 +38,8 @@ trait BrowsesProducts
     #[PageAction]
     public function apply(): void
     {
-        $this->search = $this->form->search;
-        $this->sort = isset($this->sortOptions[$this->form->sort]) ? $this->form->sort : "newest";
+        $this->search = $this->filters->search;
+        $this->sort = isset($this->sortOptions[$this->filters->sort]) ? $this->filters->sort : "newest";
         $this->page = 1;
     }
 

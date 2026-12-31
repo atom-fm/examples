@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace App\Pages;
 
 use Atom\Page\ActionResult;
-use Atom\Page\FormModel;
 use CatalogueData\BrowsesProducts;
-use CatalogueData\ProductFilters;
 use Atom\Page\PageAction;
 use Atom\Page\PageRoute;
 
@@ -17,9 +15,6 @@ use Atom\Page\PageRoute;
 final class ProductsPage extends CataloguePage
 {
     use BrowsesProducts;
-
-    #[FormModel]
-    public ProductFilters $form;
 
     public ?object $deleteProduct = null;
 

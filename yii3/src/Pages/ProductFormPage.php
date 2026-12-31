@@ -6,14 +6,15 @@ namespace App\Pages;
 
 use App\Forms\ProductForm;
 use CatalogueData\Products;
+use Atom\Page\FormModel;
 use Atom\Page\PageRoute;
 use Yiisoft\Validator\Validator;
 
-#[PageRoute("/products/new", name: "products.create")]
-#[PageRoute("/products/{id}/edit", name: "products.edit")]
+#[PageRoute("/products/new", name: "products.create", title: "Add product")]
+#[PageRoute("/products/{id}/edit", name: "products.edit", title: "Edit product")]
 final class ProductFormPage extends CataloguePage
 {
-    public readonly string $title;
+    #[FormModel]
     public readonly ProductForm $form;
 
     public function __construct(Products $store, private readonly Validator $validator)
@@ -24,7 +25,6 @@ final class ProductFormPage extends CataloguePage
     public function init(): void
     {
         $product = $this->id === null ? null : $this->product();
-        $this->title = $product === null ? "Add product" : "Edit product";
         $this->form = new ProductForm($this->store, $product, $this->validator);
     }
 }

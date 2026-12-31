@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 384" width="1080" height="384" role="img" aria-labelledby="title description">
+  <title id="title">Server-rendered HTML, interactive pages</title>
+  <desc id="description">On the server Atom View combines PHP data, templates and components. In the browser Atom Client sends interactions back to PHP and MorphDOM updates the highlighted part of the page with returned HTML.</desc>
+  <defs>
+    <style>
+      text { font-family:system-ui, sans-serif; text-anchor:middle; fill:#172a48 }
+      .label { font-size:16px; font-weight:700; letter-spacing:2px }
+      .heading { font-size:24px; font-weight:700 }
+      .caption { font-size:18px; fill:#485d78 }
+      .blue { fill:#404dbb }
+      .teal { fill:#007466 }
+      .line { fill:none; stroke-linejoin:round; stroke-linecap:round }
+    </style>
+    <linearGradient id="paper"><stop stop-color="#f0f2ff"/><stop offset=".5" stop-color="#f9fafc"/><stop offset="1" stop-color="#e8f8f4"/></linearGradient>
+  </defs>
+  <rect width="1080" height="384" rx="22" fill="url(#paper)"/>
+  <g transform="translate(204 0)">
+    <text y="49" class="label blue">PHP SERVER</text>
+    <!-- Three layers represent data, templates and reusable components. -->
+    <g stroke="#545fcb" stroke-width="3" stroke-linejoin="round">
+      <path d="M-111 185 0 140 111 185 0 231Z" fill="#9ca6ff"/>
+      <path d="M-111 153 0 108 111 153 0 199Z" fill="#d2d7ff"/>
+      <path d="M-111 121 0 76 111 121 0 167Z" fill="white"/>
+    </g>
+    <g class="line" stroke="#4853c0" stroke-width="5">
+      <path d="M-21 111 -39 122 -21 132 M21 111 39 122 21 132 M7 105 -7 138"/>
+    </g>
+    <text y="289" class="heading">Atom View</text>
+    <text y="324" class="caption">PHP data, templates and components</text>
+  </g>
+  <g transform="translate(540 0)">
+    <text y="121" class="blue" font-size="21" font-weight="650">Rendered HTML</text>
+    <path class="line" stroke="#545fcb" stroke-width="3" d="M-154 144H154 M141 133 154 144 141 155"/>
+    <path class="line" stroke="#008574" stroke-width="3" d="M154 196H-154 M-141 185 -154 196 -141 207"/>
+    <text y="234" class="teal" font-size="21" font-weight="650">User actions</text>
+  </g>
+  <g transform="translate(876 0)">
+    <text y="49" class="label teal">BROWSER</text>
+    <rect x="-129" y="80" width="258" height="166" rx="13" fill="#fff" stroke="#348780" stroke-width="2.5"/>
+    <path d="M-129 112H129" stroke="#b3d5d1" stroke-width="2"/>
+    <g fill="#83b7b2"><circle cx="-110" cy="96" r="4"/><circle cx="-96" cy="96" r="4"/><circle cx="-82" cy="96" r="4"/></g>
+    <g fill="#dbe6ee">
+      <rect x="-113" y="128" width="55" height="101" rx="5"/>
+      <rect x="-43" y="128" width="115" height="9" rx="4"/>
+      <rect x="-43" y="220" width="154" height="9" rx="4"/>
+    </g>
+    <rect x="-43" y="150" width="155" height="57" rx="7" fill="#cbf5e6" stroke="#008574" stroke-width="2" stroke-dasharray="5 3"/>
+    <path d="M-28 170H42 M-28 186H17" class="line" stroke="#56bba6" stroke-width="7"/>
+    <rect x="65" y="167" width="33" height="22" rx="5" fill="#008574"/>
+    <path d="M84 178 91 211 98 201 108 217 115 212 104 196 117 194Z" fill="#183651" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+    <text y="289" class="heading">Atom Client + MorphDOM</text>
+    <text y="324" class="caption">Update the changed elements</text>
+  </g>
+</svg>

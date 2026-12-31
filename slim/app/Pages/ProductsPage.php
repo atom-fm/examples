@@ -8,16 +8,13 @@ use Atom\Page\ActionResult;
 use Atom\Page\PageAction;
 use Atom\Page\PageRoute;
 use CatalogueData\BrowsesProducts;
-use CatalogueData\ProductFilters;
 
-#[PageRoute("/", name: "home")]
-#[PageRoute("/products", name: "products")]
-#[PageRoute("/products/{id}/delete", name: "products.delete")]
+#[PageRoute("/", name: "home", title: "Product catalogue")]
+#[PageRoute("/products", name: "products", title: "Product catalogue")]
+#[PageRoute("/products/{id}/delete", name: "products.delete", title: "Product catalogue")]
 final class ProductsPage extends CataloguePage
 {
     use BrowsesProducts;
-
-    public readonly ProductFilters $form;
 
     public readonly ?object $deleteProduct;
 
@@ -30,7 +27,7 @@ final class ProductsPage extends CataloguePage
     #[PageAction]
     public function delete(): ActionResult
     {
-        $this->store->delete($this->deleteProduct?->id ?? $this->notFound());
+        $this->store->delete($this->deleteProduct?->id ?? $this->notFound("Product not found."));
         return ActionResult::saved("Product deleted from the catalogue.", "/products");
     }
 }

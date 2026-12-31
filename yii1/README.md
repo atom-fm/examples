@@ -17,6 +17,10 @@ The [catalogue package](../packages/catalogue/) supplies the data access code, h
 
 ## Follow a request
 
+[CataloguePage](src/Pages/CataloguePage.php) receives `Products` through its constructor.
+The [application entry point](public/index.php) registers it with Atom DI through the optional Yii 1 page factory.
+When a filter changes the URL, the new page instance shares the same repository for the rest of that request.
+
 Start with the [page](src/Pages/ProductFormPage.php) and the [template](../packages/catalogue/templates/ProductFormPage.atom.html). The framework handles routing and sessions. Atom Pages invokes the form action, and Atom Client uses MorphDOM to update the page.
 
 The [browser suite](https://github.com/atom-fm/examples/tree/main/tests) also exercises nested state and session isolation.

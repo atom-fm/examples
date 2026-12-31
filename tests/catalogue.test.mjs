@@ -24,6 +24,11 @@ async function checkCatalogue(base) {
     const remove = page.getByRole("link", { name: "Delete " + name, exact: true });
     let updates = 0;
 
+    async function checkTitle(expected) {
+        assert.equal(await page.title(), expected + " \u00b7 Workshop Supply");
+        assert.equal((await page.locator("h1").innerText()).trim(), expected);
+    }
+
     async function checkUpdate() {
         await page.waitForFunction(previous => window.rootUpdates > previous, updates);
         assert.equal(await page.evaluate(() => window.rootUpdates), ++updates);
@@ -72,6 +77,7 @@ async function checkCatalogue(base) {
         const heading = page.locator("header h1");
         assert.equal(await heading.textContent(), "Product catalogue");
         assert.equal(await page.locator("catalogueheader, header slot").count(), 0);
+        await checkTitle("Product catalogue");
         await page.evaluate(() => {
             const root = document.querySelector("[atom\\:update-root]");
             const morph = window.morphdom;
@@ -85,6 +91,7 @@ async function checkCatalogue(base) {
         });
         await page.locator('a[href="/products/new"]').click();
         await checkUpdate();
+        await checkTitle("Add product");
         assert.equal(await page.locator("catalogueheader, header slot").count(), 0);
         assert.equal(await page.locator("header a[href='/products/new']").count(), 0);
         await page.locator('[name="name"]').fill(name);
@@ -97,6 +104,7 @@ async function checkCatalogue(base) {
         assert.equal(await page.locator('[name="name"]').inputValue(), name);
         assert.equal(await page.locator('[name="description"]').inputValue(), "Browser test");
         assert.equal(await price.getAttribute("aria-invalid"), "true");
+        await checkTitle("Add product");
         await price.fill("12.03");
 
         // The shipped button saves. Exercise validation only on the same live form.
@@ -109,6 +117,7 @@ async function checkCatalogue(base) {
         assert.equal(await page.getByRole("alert").count(), 0);
         await submit("Save product", "form.submit(true)", 303);
         await edit.waitFor();
+        await checkTitle("Product catalogue");
         assert.equal(await notice.textContent(), "Product added to the catalogue.");
         assert.equal(await persisted(), true);
         const editUrl = new URL(await edit.getAttribute("href"), base).href;
@@ -116,12 +125,14 @@ async function checkCatalogue(base) {
         assert.equal(await visitor.locator('[name="price"]').inputValue(), "12.03");
         await edit.click();
         await checkUpdate();
+        await checkTitle("Edit product");
         assert.equal(await price.inputValue(), "12.03");
         await price.fill("17.49");
         await submit("Save product", "form.submit(true)", 303);
         assert.equal(await notice.textContent(), "Product changes saved.");
         await edit.click();
         await checkUpdate();
+        await checkTitle("Edit product");
         assert.equal(await price.inputValue(), "17.49");
         await visitor.reload();
         assert.equal(await visitor.locator('[name="price"]').inputValue(), "17.49");
@@ -132,6 +143,7 @@ async function checkCatalogue(base) {
         assert.equal(await notice.count(), 0);
         await remove.click();
         await checkUpdate();
+        await checkTitle("Product catalogue");
         const dialog = page.getByRole("dialog");
         assert.ok((await dialog.textContent()).includes("Remove " + name + " from the catalogue."));
         await dialog.getByRole("link", { name: "Cancel" }).click();
@@ -151,6 +163,10 @@ async function checkCatalogue(base) {
         await page.reload();
         assert.equal(await notice.count(), 0);
         assert.equal(await dialog.count(), 0);
+        await checkTitle("Product catalogue");
+        for (const url of [editUrl, editUrl.replace(/\/edit$/, "/delete")]) {
+            assert.equal((await visitor.goto(url)).status(), 404, url);
+        }
         assert.deepEqual(errors, []);
         console.log(base, updates, "MorphDOM updates on the original root. Validation, preview and cross-session create, edit and delete passed.");
     } finally {

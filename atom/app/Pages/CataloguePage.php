@@ -18,6 +18,11 @@ abstract class CataloguePage extends Page
 
     public function __construct(protected readonly Products $store) {}
 
+    public function pageTitle(): string
+    {
+        return $this->title;
+    }
+
     public function template(): string
     {
         return Catalogue::TEMPLATES . "/" . (new \ReflectionClass($this))->getShortName() . ".atom.html";

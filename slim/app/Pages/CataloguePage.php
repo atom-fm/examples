@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Pages;
 
-use Atom\Slim\RoutedPage;
+use Atom\Slim\Page;
 use Atom\Page\FromRoute;
 use CatalogueData\Products;
 
-abstract class CataloguePage extends RoutedPage
+abstract class CataloguePage extends Page
 {
     #[FromRoute]
     public ?int $id = null;
@@ -17,6 +17,6 @@ abstract class CataloguePage extends RoutedPage
 
     protected function product(): object
     {
-        return $this->store->find($this->id) ?? $this->notFound();
+        return $this->store->find($this->id) ?? $this->notFound("Product not found.");
     }
 }

@@ -5,24 +5,18 @@ declare(strict_types=1);
 namespace Catalogue\Pages;
 
 use Atom\Page\FromRoute;
-use Atom\Yii1\RoutedPage;
+use Atom\Yii1\Page;
 use CatalogueData\Products;
-use CHttpException;
 
-abstract class CataloguePage extends RoutedPage
+abstract class CataloguePage extends Page
 {
     #[FromRoute("id")]
     public ?int $productId = null;
 
-    protected readonly Products $store;
-
-    public function init(): void
-    {
-        $this->store = new Products();
-    }
+    public function __construct(protected readonly Products $store) {}
 
     protected function product(int $id): object
     {
-        return $this->store->find($id) ?? throw new CHttpException(404, "Product not found.");
+        return $this->store->find($id) ?? $this->notFound("Product not found.");
     }
 }

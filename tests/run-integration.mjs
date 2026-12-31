@@ -68,7 +68,7 @@ async function run(app) {
             const args = [test, origin];
             const child = spawn(process.execPath, args, {
                 cwd: client, stdio: "inherit", windowsHide: true,
-                env: { ...process.env, ATOM_CHECK_CATALOGUE_HOME: ["laravel", "slim"].includes(app) ? "1" : "0" },
+                env: { ...process.env, ATOM_CHECK_PAGE_TITLE: app === "atom" ? "0" : "1", ATOM_CHECK_CATALOGUE_HOME: ["laravel", "slim"].includes(app) ? "1" : "0" },
             });
             const [code] = await once(child, "exit");
             if (code !== 0) throw Error(app + " failed " + test);

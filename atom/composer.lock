@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c62b0ee3b707628ac8852877098c4534",
+    "content-hash": "ac66d2bae35082d1e3df7e3933e966c5",
     "packages": [
         {
             "name": "atom-fm/client",
@@ -231,7 +231,7 @@
                 "url": "../packages/catalogue"
             },
             "require": {
-                "atom-fm/page": "^1.3",
+                "atom-fm/page": "^1.4",
                 "composer-runtime-api": "^2.1",
                 "ext-mbstring": "*",
                 "ext-pdo_sqlite": "*",
@@ -253,16 +253,16 @@
         },
         {
             "name": "atom-fm/framework",
-            "version": "v0.6.0",
+            "version": "v0.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/atom-fm/framework.git",
-                "reference": "11b31f6443e3b5fe180491460184e7b1249279bf"
+                "reference": "44823d96a60686bfb7fcdd60a346bb30e018f8e2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/atom-fm/framework/zipball/11b31f6443e3b5fe180491460184e7b1249279bf",
-                "reference": "11b31f6443e3b5fe180491460184e7b1249279bf",
+                "url": "https://api.github.com/repos/atom-fm/framework/zipball/44823d96a60686bfb7fcdd60a346bb30e018f8e2",
+                "reference": "44823d96a60686bfb7fcdd60a346bb30e018f8e2",
                 "shasum": ""
             },
             "require": {
@@ -272,7 +272,7 @@
                 "atom-fm/di": "^1.2",
                 "atom-fm/mail": "^1.0.1",
                 "atom-fm/orm": "^2.3",
-                "atom-fm/page": "^1.3",
+                "atom-fm/page": "^1.4",
                 "atom-fm/sql": "^2.1",
                 "atom-fm/validation": "^1.0",
                 "atom-fm/view": "^1.2",
@@ -315,9 +315,9 @@
                 "framework"
             ],
             "support": {
-                "source": "https://github.com/atom-fm/framework/tree/v0.6.0"
+                "source": "https://github.com/atom-fm/framework/tree/v0.6.1"
             },
-            "time": "2026-12-31T00:54:39+00:00"
+            "time": "2026-12-31T13:06:28+00:00"
         },
         {
             "name": "atom-fm/mail",
@@ -411,16 +411,16 @@
         },
         {
             "name": "atom-fm/page",
-            "version": "v1.3.0",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/atom-fm/page.git",
-                "reference": "d4a2292027c2c45fb003676a57fc6b1299baee35"
+                "reference": "de1bc472e9f084c69deb9e137363286523ed4164"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/atom-fm/page/zipball/d4a2292027c2c45fb003676a57fc6b1299baee35",
-                "reference": "d4a2292027c2c45fb003676a57fc6b1299baee35",
+                "url": "https://api.github.com/repos/atom-fm/page/zipball/de1bc472e9f084c69deb9e137363286523ed4164",
+                "reference": "de1bc472e9f084c69deb9e137363286523ed4164",
                 "shasum": ""
             },
             "require": {
@@ -432,7 +432,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.3.x-dev"
+                    "dev-master": "1.4.x-dev"
                 }
             },
             "autoload": {
@@ -449,7 +449,7 @@
                 "issues": "https://github.com/atom-fm/atom/issues",
                 "source": "https://github.com/atom-fm/atom/tree/master/packages/page"
             },
-            "time": "2026-12-31T00:54:37+00:00"
+            "time": "2026-12-31T13:06:26+00:00"
         },
         {
             "name": "atom-fm/sql",
