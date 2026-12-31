@@ -19,7 +19,7 @@
         "atom-fm/example-catalogue": "^1.0",
         "atom-fm/laravel": "^0.4.0",
         "atom-fm/view": "^1.4.0",
-        "atom-fm/page": "^1.4.0",
+        "atom-fm/page": "^1.5.0",
         "laravel/framework": "^12.0"
     },
     "autoload": {
