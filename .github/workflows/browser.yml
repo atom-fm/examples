@@ -46,7 +46,7 @@ jobs:
           cd "$RUNNER_TEMP/standalone/tests"
           npm ci
           npx playwright install --with-deps chromium
-          npm test -- "$APP"
+          ATOM_TEST_DEFAULT_DATABASE=1 npm test -- "$APP"
       - name: Upload tested standalone source
         uses: actions/upload-artifact@v4
         with:

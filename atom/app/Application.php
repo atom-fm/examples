@@ -23,6 +23,7 @@ final class Application extends \Atom\Application
     protected function services(ServiceProviderRegistry $providers): void
     {
         $providers
+            ->add(CatalogueServices::class)
             ->add(PageServices::class)
             ->add(SessionServices::class)
             ->add(SecurityServices::class);

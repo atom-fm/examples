@@ -1,7 +1,7 @@
 {
     "name": "atom-fm/example-slim",
     "type": "project",
-    "description": "Two-page Slim navigation example for Atom Client",
+    "description": "Slim product catalogue with Atom Pages, Components and MorphDOM",
     "license": "MIT",
     "repositories": [
         {

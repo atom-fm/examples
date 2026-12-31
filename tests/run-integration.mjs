@@ -1,7 +1,7 @@
 import { execFileSync, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { once } from "node:events";
-import { rmSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,8 +18,16 @@ async function run(app) {
     const database = "browser-" + randomBytes(12).toString("hex") + ".sqlite";
     const options = ["-d", "variables_order=EGPCS"];
     const runConsole = (...args) => execFileSync(php, [...options, ...args, "--no-interaction"], { cwd, env, stdio: "inherit" });
-    const file = join(cwd, "catalogue", database);
-    env.CATALOGUE_DATABASE = file;
+    const storage = join(cwd, "storage");
+    mkdirSync(storage, { recursive: true });
+    const standalone = env.ATOM_TEST_DEFAULT_DATABASE === "1";
+    const file = join(storage, standalone ? "catalogue.sqlite" : database);
+    if (standalone) {
+        if (existsSync(file)) throw Error("Default database test requires a fresh standalone app");
+        delete env.CATALOGUE_DATABASE;
+    } else {
+        env.CATALOGUE_DATABASE = file;
+    }
     let server;
     let log = "";
     try {
@@ -56,13 +64,16 @@ async function run(app) {
                 }
             });
         });
-        for (const test of ["state.test.mjs", "catalogue.test.mjs", ...(["laravel", "slim"].includes(app) ? ["example-app.test.mjs"] : [])]) {
+        for (const test of ["state.test.mjs", "catalogue.test.mjs"]) {
             const args = [test, origin];
-            if (test === "example-app.test.mjs") args.push("--morphdom");
-            const child = spawn(process.execPath, args, { cwd: client, stdio: "inherit", windowsHide: true });
+            const child = spawn(process.execPath, args, {
+                cwd: client, stdio: "inherit", windowsHide: true,
+                env: { ...process.env, ATOM_CHECK_CATALOGUE_HOME: ["laravel", "slim"].includes(app) ? "1" : "0" },
+            });
             const [code] = await once(child, "exit");
             if (code !== 0) throw Error(app + " failed " + test);
         }
+        if (!existsSync(file)) throw Error("Expected SQLite database at " + file);
     } catch (error) {
         console.error(log);
         throw error;
@@ -72,7 +83,7 @@ async function run(app) {
             server.kill();
             await stopped;
         }
-        rmSync(file, { force: true });
+        if (!standalone) rmSync(file, { force: true });
     }
 }
 

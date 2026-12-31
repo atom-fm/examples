@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App;
 
-use App\Components\Layout;
-use App\Controllers\NotesController;
 use App\Pages\ProductFormPage;
 use App\Pages\ProductsPage;
 use Atom\Slim\AtomAssets;
@@ -23,7 +21,12 @@ final class Routes
     public static function create(): App
     {
         $container = new Container();
-        $container->set(AtomView::class, new AtomView(__DIR__ . "/Views", ["NotesLayout" => Layout::class]));
+        $views = new AtomView(
+            \CatalogueData\Catalogue::TEMPLATES,
+            ["CatalogueLayout" => CatalogueLayout::class, "Slot" => Slot::class],
+            \CatalogueData\Catalogue::COMPONENTS,
+        );
+        $container->set(AtomView::class, $views);
 
         $app = AppFactory::create(container: $container);
         AtomAssets::register($app);
@@ -34,9 +37,7 @@ final class Routes
                     $request, $response, new \BrowserTests\Slim\StatePage(),
                 ));
         }
-        $app->map(["GET", "POST"], "/", [NotesController::class, "index"]);
-        $app->get("/archive", [NotesController::class, "archive"]);
-        $catalogue = function ($request, $response, array $args) {
+        $catalogue = function ($request, $response, array $args) use ($container) {
             $products = new Products();
             $product = isset($args["id"]) ? $products->find((int) $args["id"]) : null;
             if (isset($args["id"]) && $product === null) {
@@ -46,13 +47,9 @@ final class Routes
                 "new", "edit" => new ProductFormPage($products, $product),
                 default => new ProductsPage($products, $product),
             };
-            $views = new AtomView(
-                \CatalogueData\Catalogue::TEMPLATES,
-                ["CatalogueLayout" => CatalogueLayout::class, "Slot" => Slot::class],
-                \CatalogueData\Catalogue::COMPONENTS,
-            );
-            return (new PageResponder($views))->respond($request, $response, $page);
+            return $container->get(PageResponder::class)->respond($request, $response, $page);
         };
+        $app->get("/", $catalogue);
         $app->get("/products", $catalogue);
         $app->map(["GET", "POST"], "/products/{operation:new}", $catalogue);
         $app->map(["GET", "POST"], "/products/{id:[0-9]+}/{operation:edit|delete}", $catalogue);

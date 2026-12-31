@@ -12,8 +12,8 @@ The apps use released Atom packages and one local [catalogue package](packages/c
 | [Yii 2](yii2/) | Product catalogue | SQLite | [Page](yii2/src/ProductFormPage.php) |
 | [Yii 3](yii3/) | Product catalogue | SQLite | [Page](yii3/src/Web/Catalogue/ProductFormPage.php) |
 | [Symfony 7.4](symfony/) | Product catalogue | SQLite | [Page](symfony/src/Page/ProductFormPage.php) |
-| [Laravel 12](laravel/) | Catalogue and Field Notes | SQLite | [Page](laravel/app/Pages/ProductFormPage.php) |
-| [Slim 4](slim/) | Catalogue and Field Notes | SQLite | [Page](slim/app/Pages/ProductFormPage.php) |
+| [Laravel 12](laravel/) | Product catalogue | SQLite | [Page](laravel/app/Pages/ProductFormPage.php) |
+| [Slim 4](slim/) | Product catalogue | SQLite | [Page](slim/app/Pages/ProductFormPage.php) |
 
 ## Run an example
 
@@ -28,7 +28,7 @@ composer install
 composer demo
 ```
 
-Open [the catalogue](http://127.0.0.1:8080/products) or [Field Notes](http://127.0.0.1:8080/).
+Open [the catalogue](http://127.0.0.1:8080/products).
 Run one demo at a time on port 8080. Stop it with Ctrl+C.
 The setup scripts create local configuration where needed and preserve existing keys.
 
@@ -38,7 +38,9 @@ The [PDO repository](packages/catalogue/src/Products.php), [product](packages/ca
 
 To export one app from a checkout, run `node tools/export.mjs yii2 dist/yii2` with Node.js 22, Git and Composer. Use a new output directory. The exporter copies tracked sources, bundles the package and adjusts the lockfile. CI installs and tests a separate copy before uploading the clean download.
 
-The first catalogue request creates a local `catalogue/products.sqlite` outside the public directory and inserts two sample products. Changes persist across browser sessions and server restarts. Clearing all products leaves an empty catalogue. To start fresh, stop the server and move the file aside.
+The first catalogue request creates a local `storage/catalogue.sqlite` outside the public directory and inserts two sample products. Changes persist across browser sessions and server restarts. Clearing all products leaves an empty catalogue. To start fresh, stop the server and move the file aside.
+
+Upgrading an existing example? Stop the server and move `catalogue/products.sqlite` to `storage/catalogue.sqlite` before the first request. Keep a backup and avoid overwriting an existing database.
 
 Set `CATALOGUE_DATABASE` to an absolute SQLite file path before starting the server to use another database. The examples leave previous session data and the old Yii 3 and Symfony databases untouched. To reuse a compatible existing product table, point this variable at a copy of the old database. After upgrading Symfony from the Doctrine example, move any old generated containers out of `var/cache` before installing.
 

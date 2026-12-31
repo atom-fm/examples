@@ -1,7 +1,7 @@
 {
     "name": "atom-fm/example-laravel",
     "type": "project",
-    "description": "Laravel Field Notes with Atom Pages, Blade, Components and MorphDOM",
+    "description": "Laravel product catalogue with Atom Pages, Components and MorphDOM",
     "license": "MIT",
     "repositories": [
         {

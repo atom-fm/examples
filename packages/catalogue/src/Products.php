@@ -17,7 +17,14 @@ final class Products
 
     public function __construct()
     {
-        $file = getenv("CATALOGUE_DATABASE") ?: InstalledVersions::getRootPackage()["install_path"] . "/catalogue/products.sqlite";
+        $file = getenv("CATALOGUE_DATABASE");
+        if ($file === false || $file === "") {
+            $storage = InstalledVersions::getRootPackage()["install_path"] . "/storage";
+            if (!is_dir($storage) && !mkdir($storage, 0775, true) && !is_dir($storage)) {
+                throw new RuntimeException("Could not create catalogue storage.");
+            }
+            $file = $storage . "/catalogue.sqlite";
+        }
         $this->db = new PDO("sqlite:" . $file, options: [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_TIMEOUT => 5,

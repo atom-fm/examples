@@ -16,7 +16,7 @@ try {
     for (const app of apps) {
         console.log("Preparing isolated copies:", app);
         const base = join(work, "control", app);
-        for (const folder of ["vendor", "public", "catalogue", "composer.json", "composer.lock",
+        for (const folder of ["vendor", "public", "composer.json", "composer.lock",
             ...(app === "atom" ? ["app"] : ["src", "views"])]) {
             cpSync(join(here, "..", app, folder), join(base, folder), {
                 recursive: true, dereference: true, filter: path => !path.includes(".sqlite") && !path.endsWith(".cookie-key"),
