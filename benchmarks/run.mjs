@@ -68,7 +68,7 @@ function client(origin) {
     });
 }
 
-async function cycle(get, app, price, next, file) {
+async function cycle(get, app, price, next, file, snapshot) {
     const list = await get("/products", 200);
     assert(existsSync(file), "The application did not use the isolated database");
     for (const expected of ["Product catalogue", "Safety glasses", "Wood mallet", "$" + price, edit])
@@ -76,35 +76,38 @@ async function cycle(get, app, price, next, file) {
     const form = await get(edit, 200);
     assert.equal(field(form.html, "price"), price);
     const csrf = app === "laravel" ? "_token" : "_csrf";
-    const submit = (html, amount) => new URLSearchParams({
+    const state = snapshot?.(form.html);
+    const submit = (html, amount, token) => new URLSearchParams({
+        ...(token ? { _state: token } : {}),
         [csrf]: field(html, csrf), _action: "form.submit(true)", name: "Safety glasses",
         description: "Clear impact-resistant lenses", price: amount,
     });
-    const invalid = await get(edit, 422, submit(form.html, "bad"));
+    const invalid = await get(edit, 422, submit(form.html, "bad", state));
     assert.equal(field(invalid.html, "price"), "bad");
     assert(invalid.html.includes('aria-invalid="true"'));
-    const save = await get(edit, 303, submit(invalid.html, next));
+    const save = await get(edit, 303, submit(invalid.html, next, snapshot?.(invalid.html)));
     assert.equal(new URL(save.location, "http://localhost").pathname, "/products");
     // Follow the redirect outside the sample. Confirm persistence and consume the flash.
     const check = await get("/products", 200);
     assert(check.html.includes("$" + next) && check.html.includes("Product changes saved."));
-    return { list: list.ms, edit: form.ms, invalid: invalid.ms, save: save.ms };
+    return { ...(state ? { bytes: state.length } : {}), list: list.ms, edit: form.ms, invalid: invalid.ms, save: save.ms };
 }
 
-export async function run(app, round, cwd = join(root, app), mode = "standard") {
+export async function run(app, round, cwd = join(root, app), mode = "standard", options = {}) {
+    const { cycles, warmup } = options.measurements ?? metadata;
     const samples = [];
     const dir = mkdtempSync(join(tmpdir(), "atom-bench-"));
     const secret = randomBytes(32);
     const env = { ...process.env, APP_DEBUG: "0", APP_ENV: app === "laravel" ? "production" : "prod",
         APP_SECRET: secret.toString("hex"), CATALOGUE_COOKIE_KEY: secret.toString("hex"),
         APP_KEY: "base64:" + secret.toString("base64"), SESSION_DRIVER: "file", CACHE_STORE: "file",
-        CATALOGUE_DATABASE: join(dir, "catalogue.sqlite"), ATOM_BROWSER_TESTS: "0" };
+        CATALOGUE_DATABASE: join(dir, "catalogue.sqlite"), ATOM_BROWSER_TESTS: "0", ...options.env };
     delete env.PHP_CLI_SERVER_WORKERS;
     let cache, server;
     let log = "";
     try {
         cache = prepareCache(app, mode, cwd, dir, env, php, flags);
-        server = spawn(php, [...flags, "-d", "session.save_path=" + dir, "-S", "127.0.0.1:0", "-t", "public", "public/index.php"],
+        server = spawn(php, [...flags, ...(options.phpFlags ?? []), "-d", "session.save_path=" + dir, "-S", "127.0.0.1:0", "-t", "public", "public/index.php"],
             { cwd, env, windowsHide: true, stdio: ["ignore", "ignore", "pipe"] });
         const origin = await new Promise((resolve, reject) => {
             const timer = setTimeout(() => reject(Error("Startup timed out")), 10000);
@@ -123,11 +126,12 @@ export async function run(app, round, cwd = join(root, app), mode = "standard") 
         for (let i = 0; i < warmup + cycles; i++) {
             const next = i % 2 ? "17.49" : "12.03";
             if (i === warmup) checkCache = cache.verify();
-            const times = await cycle(get, app, price, next, env.CATALOGUE_DATABASE);
+            const times = await cycle(get, app, price, next, env.CATALOGUE_DATABASE, options.snapshot);
             if (i >= warmup) samples.push({ app, round, ...times });
             price = next;
         }
         checkCache?.();
+        options.inspect?.(dir, samples);
         console.log("Round", round, mode, app, "OK");
         return samples;
     } catch (error) {

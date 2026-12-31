@@ -45,6 +45,48 @@ Timing covers opening a new HTTP connection through receiving the last body byte
 
 These numbers compare these particular examples under serial local requests. They include framework bootstrap, middleware, validation, templates, session handling and SQLite. They do not isolate framework overhead or predict throughput with concurrent production workers. Compare several runs on the same machine before drawing conclusions from small differences.
 
+## View state
+
+See the [local results for Framework 0.8.0 and Page 1.6.0](view-state.md).
+
+Run from the examples repository root with PHP OpenSSL, OPcache, PDO SQLite,
+Mbstring, Composer 2 and Node 22. Only the native Atom example needs dependencies.
+
+```sh
+composer install --working-dir=atom --prefer-dist --optimize-autoloader
+node benchmarks/view-state.mjs
+```
+
+The runner checks installed Framework and Page archives against `atom/composer.lock`,
+copies the installed app to a temporary directory and adds the [draft fixture](ViewState.php)
+to the copied product form. It rebuilds the optimized autoloader there. The example
+source, its route cache and the user's database stay untouched.
+
+Each production run compares signed pages, encrypted pages, plain sessions and
+encrypted sessions at 1, 8, 32 and 128 KiB of JSON. A padded ASCII field controls
+the size. The edit response supplies a snapshot for the invalid submission and
+the validation response supplies the next snapshot for the save. Both POSTs must
+restore the expected revision and size. The final GET verifies the database outside
+the timed cycle.
+
+The default is `node benchmarks/view-state.mjs 12 4 16`. Arguments are measured
+cycles, rounds and warmup cycles. Each round rotates the modes and sizes. Each
+combination starts a fresh server with a random application key, isolated SQLite
+database and file session. At least 16 warmups allow two snapshots per cycle to
+fill the 32-entry history. The 1 MiB history budget may evict older entries sooner.
+
+The command prints a Markdown table and saves the latest successful run in
+`benchmarks/view-state.json` (ignored by Git). Copy the file before running again
+to preserve a baseline. Regenerate a report without rerunning the workload with
+`node benchmarks/view-state-report.mjs` or pass a saved JSON path.
+
+Request columns show median milliseconds. Cycle median and nearest-rank p95 use
+the sum of four HTTP timings per cycle. Token bytes measure one snapshot reference
+or payload. Session bytes include the entire PHP session file. File size and
+snapshot count are sampled after the last cycle of each round. The report shows
+the maximum storage values across rounds. Local HTTP timings exclude browser
+rendering and network throttling.
+
 ## Lifecycle profiling
 
 See the [Atom and Yii 2 profile](lifecycle.md) for measured results and interpretation. To keep temporary files on the checkout drive, set TEMP and TMP on Windows or TMPDIR on Unix to a writable directory on that drive before starting Node.
