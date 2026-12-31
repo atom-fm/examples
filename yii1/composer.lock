@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "198e2580e9529b7ed554f72e973222f5",
+    "content-hash": "471c942583c012cad6d3f1675993193a",
     "packages": [
         {
             "name": "atom-fm/client",
@@ -142,7 +142,7 @@
                 "url": "../packages/catalogue"
             },
             "require": {
-                "atom-fm/page": "^1.5.0",
+                "atom-fm/page": "^1.6.0",
                 "composer-runtime-api": "^2.1",
                 "ext-mbstring": "*",
                 "ext-pdo_sqlite": "*",
@@ -164,16 +164,16 @@
         },
         {
             "name": "atom-fm/page",
-            "version": "v1.5.0",
+            "version": "v1.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/atom-fm/page.git",
-                "reference": "6be17c93d934687e5bb9d8f171bc92634a65b4a6"
+                "reference": "b047349fa5a407d8952b3a37d53a70d4b9d2e0e6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/atom-fm/page/zipball/6be17c93d934687e5bb9d8f171bc92634a65b4a6",
-                "reference": "6be17c93d934687e5bb9d8f171bc92634a65b4a6",
+                "url": "https://api.github.com/repos/atom-fm/page/zipball/b047349fa5a407d8952b3a37d53a70d4b9d2e0e6",
+                "reference": "b047349fa5a407d8952b3a37d53a70d4b9d2e0e6",
                 "shasum": ""
             },
             "require": {
@@ -185,7 +185,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.5.x-dev"
+                    "dev-master": "1.6.x-dev"
                 }
             },
             "autoload": {
@@ -202,7 +202,7 @@
                 "issues": "https://github.com/atom-fm/atom/issues",
                 "source": "https://github.com/atom-fm/atom/tree/master/packages/page"
             },
-            "time": "2026-12-31T15:34:15+00:00"
+            "time": "2026-12-31T18:14:37+00:00"
         },
         {
             "name": "atom-fm/view",

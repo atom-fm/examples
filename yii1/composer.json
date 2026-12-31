@@ -20,7 +20,7 @@
         "atom-fm/yii1": "^0.4.1",
         "atom-fm/components": "^0.4.2",
         "atom-fm/di": "^1.2.1",
-        "atom-fm/page": "^1.5.0",
+        "atom-fm/page": "^1.6.0",
         "atom-fm/view": "^1.4.0",
         "yiisoft/yii": "^1.1.33"
     },

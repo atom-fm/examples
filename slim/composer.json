@@ -20,7 +20,7 @@
         "atom-fm/slim": "^0.4.1",
         "slim/slim": "^4",
         "slim/psr7": "^1",
-        "atom-fm/page": "^1.5.0",
+        "atom-fm/page": "^1.6.0",
         "atom-fm/view": "^1.4.0",
         "php-di/php-di": "~7.0"
     },

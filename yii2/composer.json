@@ -23,7 +23,7 @@
         "atom-fm/example-catalogue": "^1.0",
         "atom-fm/yii2": "^0.4.1",
         "atom-fm/components": "^0.4.2",
-        "atom-fm/page": "^1.5.0",
+        "atom-fm/page": "^1.6.0",
         "atom-fm/view": "^1.4.0",
         "yiisoft/yii2": "^2.0.50"
     },
