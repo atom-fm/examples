@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "43f27f2e959d420633c32959f7aca2b3",
+    "content-hash": "0e30a10921b5f5f1d9244f83504a3d8b",
     "packages": [
         {
             "name": "atom-fm/client",
@@ -44,16 +44,16 @@
         },
         {
             "name": "atom-fm/components",
-            "version": "v0.4.1",
+            "version": "v0.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/atom-fm/components.git",
-                "reference": "841dcbb8df951309a74633a74585c3c551f066ff"
+                "reference": "64fb68856aeefbb7be3282127b8ab6383f1c7aa2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/atom-fm/components/zipball/841dcbb8df951309a74633a74585c3c551f066ff",
-                "reference": "841dcbb8df951309a74633a74585c3c551f066ff",
+                "url": "https://api.github.com/repos/atom-fm/components/zipball/64fb68856aeefbb7be3282127b8ab6383f1c7aa2",
+                "reference": "64fb68856aeefbb7be3282127b8ab6383f1c7aa2",
                 "shasum": ""
             },
             "require": {
@@ -67,12 +67,12 @@
             },
             "suggest": {
                 "atom-fm/framework": "Enables Atom page actions, FormView integration, and framework-provided services.",
-                "atom-fm/profiler": "Records view.parse spans when FormView parses a form template."
+                "atom-fm/profiler": "Enables view.parse spans for form templates when framework profiling is active."
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "0.3.x-dev"
+                    "dev-master": "0.4.x-dev"
                 }
             },
             "autoload": {
@@ -87,9 +87,9 @@
             "description": "Server-rendered PHP UI components for Atom View",
             "support": {
                 "issues": "https://github.com/atom-fm/components/issues",
-                "source": "https://github.com/atom-fm/components/tree/v0.4.1"
+                "source": "https://github.com/atom-fm/components/tree/v0.4.2"
             },
-            "time": "2026-12-29T23:04:19+00:00"
+            "time": "2026-12-31T00:54:41+00:00"
         },
         {
             "name": "atom-fm/example-catalogue",
@@ -119,16 +119,16 @@
         },
         {
             "name": "atom-fm/page",
-            "version": "v1.2.0",
+            "version": "v1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/atom-fm/page.git",
-                "reference": "8deeed543925cb89ee11db2729c6c947303f476b"
+                "reference": "d4a2292027c2c45fb003676a57fc6b1299baee35"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/atom-fm/page/zipball/8deeed543925cb89ee11db2729c6c947303f476b",
-                "reference": "8deeed543925cb89ee11db2729c6c947303f476b",
+                "url": "https://api.github.com/repos/atom-fm/page/zipball/d4a2292027c2c45fb003676a57fc6b1299baee35",
+                "reference": "d4a2292027c2c45fb003676a57fc6b1299baee35",
                 "shasum": ""
             },
             "require": {
@@ -140,7 +140,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.1.x-dev"
+                    "dev-master": "1.3.x-dev"
                 }
             },
             "autoload": {
@@ -157,26 +157,26 @@
                 "issues": "https://github.com/atom-fm/atom/issues",
                 "source": "https://github.com/atom-fm/atom/tree/master/packages/page"
             },
-            "time": "2026-12-29T23:04:15+00:00"
+            "time": "2026-12-31T00:54:37+00:00"
         },
         {
             "name": "atom-fm/slim",
-            "version": "v0.2.0",
+            "version": "v0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/atom-fm/slim.git",
-                "reference": "fc37e1552f9724d6466928f86cfc594788dc4df6"
+                "reference": "79b289a5de1a8e908c4fd55a24591f4885940688"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/atom-fm/slim/zipball/fc37e1552f9724d6466928f86cfc594788dc4df6",
-                "reference": "fc37e1552f9724d6466928f86cfc594788dc4df6",
+                "url": "https://api.github.com/repos/atom-fm/slim/zipball/79b289a5de1a8e908c4fd55a24591f4885940688",
+                "reference": "79b289a5de1a8e908c4fd55a24591f4885940688",
                 "shasum": ""
             },
             "require": {
                 "atom-fm/client": "^0.1",
                 "atom-fm/components": "^0.4.1",
-                "atom-fm/page": "^1.1.1",
+                "atom-fm/page": "^1.3",
                 "atom-fm/view": "^1.3",
                 "ext-session": "*",
                 "php": "^8.4",
@@ -190,7 +190,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "0.1.x-dev"
+                    "dev-master": "0.3.x-dev"
                 }
             },
             "autoload": {
@@ -207,20 +207,20 @@
                 "issues": "https://github.com/atom-fm/atom/issues",
                 "source": "https://github.com/atom-fm/atom/tree/master/packages/slim"
             },
-            "time": "2026-12-29T23:04:31+00:00"
+            "time": "2026-12-31T00:54:52+00:00"
         },
         {
             "name": "atom-fm/view",
-            "version": "v1.3.0",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/atom-fm/view.git",
-                "reference": "e7c5df696737e862cc3aa1a1dced3d341f676884"
+                "reference": "9f6a662dac1eb5029261d1b2404564453ec246df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/atom-fm/view/zipball/e7c5df696737e862cc3aa1a1dced3d341f676884",
-                "reference": "e7c5df696737e862cc3aa1a1dced3d341f676884",
+                "url": "https://api.github.com/repos/atom-fm/view/zipball/9f6a662dac1eb5029261d1b2404564453ec246df",
+                "reference": "9f6a662dac1eb5029261d1b2404564453ec246df",
                 "shasum": ""
             },
             "require": {
@@ -233,7 +233,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.2.x-dev"
+                    "dev-master": "1.4.x-dev"
                 }
             },
             "autoload": {
@@ -248,9 +248,9 @@
             "description": "Template parsing and component rendering for PHP",
             "support": {
                 "issues": "https://github.com/atom-fm/view/issues",
-                "source": "https://github.com/atom-fm/view/tree/v1.3.0"
+                "source": "https://github.com/atom-fm/view/tree/v1.4.0"
             },
-            "time": "2026-12-29T20:31:41+00:00"
+            "time": "2026-12-31T00:54:30+00:00"
         },
         {
             "name": "fig/http-message-util",

@@ -1,6 +1,6 @@
 # Product catalogue with native Atom
 
-This standalone reference uses [Atom Framework 0.5](https://packagist.org/packages/atom-fm/framework), Atom Components and Atom View. It runs on PHP 8.4 with Composer 2 and PDO SQLite. From this directory run
+This standalone reference uses [Atom Framework 0.6](https://packagist.org/packages/atom-fm/framework), Atom Components and Atom View. It runs on PHP 8.4 with Composer 2 and PDO SQLite. From this directory run
 
 ```sh
 composer install

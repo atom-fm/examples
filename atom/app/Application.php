@@ -16,7 +16,6 @@ use Atom\Security\CsrfMiddleware;
 use Atom\Security\SecurityServices;
 use Atom\Session\SessionServices;
 use Atom\View\Component\ComponentRegistry;
-use Atom\View\Component\Slot;
 
 final class Application extends \Atom\Application
 {
@@ -45,8 +44,7 @@ final class Application extends \Atom\Application
 
     protected function components(ComponentRegistry $components): void
     {
-        $components->register("Slot", Slot::class)
-            ->register("CatalogueLayout", Layout::class)
+        $components->register("CatalogueLayout", Layout::class)
             ->discover(\CatalogueData\Catalogue::COMPONENTS);
     }
 

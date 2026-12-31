@@ -17,8 +17,9 @@
         "php": "^8.4",
         "ext-pdo_sqlite": "*",
         "atom-fm/example-catalogue": "^1.0",
-        "atom-fm/laravel": "^0.2.0",
-        "atom-fm/page": "^1.2.0",
+        "atom-fm/laravel": "^0.3.0",
+        "atom-fm/view": "^1.4.0",
+        "atom-fm/page": "^1.3.0",
         "laravel/framework": "^12.0"
     },
     "autoload": {

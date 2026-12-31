@@ -45,7 +45,7 @@ Yii::createWebApplication([
         "session" => ["sessionName" => "yii1catalogue"],
         "viewRenderer" => [
             "class" => AtomViewRenderer::class,
-            "components" => ["CatalogueLayout" => CatalogueLayout::class, "Slot" => \Atom\View\Component\Slot::class],
+            "components" => ["CatalogueLayout" => CatalogueLayout::class],
             "componentDirectory" => \CatalogueData\Catalogue::COMPONENTS,
             "strictComponents" => true,
         ],

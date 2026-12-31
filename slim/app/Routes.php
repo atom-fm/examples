@@ -9,7 +9,6 @@ use App\Pages\ProductsPage;
 use Atom\Slim\AtomAssets;
 use Atom\Slim\AtomView;
 use Atom\Slim\PageResponder;
-use Atom\View\Component\Slot;
 use DI\Container;
 use Slim\App;
 use Slim\Factory\AppFactory;
@@ -23,7 +22,7 @@ final class Routes
         $container = new Container();
         $views = new AtomView(
             \CatalogueData\Catalogue::TEMPLATES,
-            ["CatalogueLayout" => CatalogueLayout::class, "Slot" => Slot::class],
+            ["CatalogueLayout" => CatalogueLayout::class],
             \CatalogueData\Catalogue::COMPONENTS,
         );
         $container->set(AtomView::class, $views);

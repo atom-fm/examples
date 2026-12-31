@@ -1,19 +1,22 @@
-# Atom framework examples
+# One product catalogue, seven PHP frameworks
 
 [![Browser tests](https://github.com/atom-fm/examples/actions/workflows/browser.yml/badge.svg)](https://github.com/atom-fm/examples/actions/workflows/browser.yml)
 
-All seven apps serve the same product catalogue at /products. Compare the form templates and see how each framework handles validation, storage and redirects.
-The apps use released Atom packages and one local [catalogue package](packages/catalogue/). Keep the repository layout intact for development. Each CI download includes the package inside the app.
+This repository shows how to use **Atom View and Atom Components in an existing PHP application**. Pick a framework you know and try the catalogue. You can keep its routing, validation and session handling while using Atom templates for the interface.
 
-| Framework | Example | Storage | Source |
-| --- | --- | --- | --- |
-| [Atom 0.5](atom/) | Product catalogue | SQLite | [Page](atom/app/Pages/ProductFormPage.php) |
-| [Yii 1.1](yii1/) | Product catalogue | SQLite | [Page](yii1/src/ProductFormPage.php) |
-| [Yii 2](yii2/) | Product catalogue | SQLite | [Page](yii2/src/ProductFormPage.php) |
-| [Yii 3](yii3/) | Product catalogue | SQLite | [Page](yii3/src/Web/Catalogue/ProductFormPage.php) |
-| [Symfony 7.4](symfony/) | Product catalogue | SQLite | [Page](symfony/src/Page/ProductFormPage.php) |
-| [Laravel 12](laravel/) | Product catalogue | SQLite | [Page](laravel/app/Pages/ProductFormPage.php) |
-| [Slim 4](slim/) | Product catalogue | SQLite | [Page](slim/app/Pages/ProductFormPage.php) |
+All seven apps share the same product list, edit form and SQLite repository. The native Atom app is a reference for comparison. Each framework integration connects those templates to its own PHP pages and forms. Atom Client and MorphDOM update the page after a server action without requiring a JavaScript build.
+
+[Run an example](#run-an-example) · [Explore the templates](#how-the-templates-work) · [Follow a save](#what-happens-when-you-save)
+
+| Framework and setup | Edit page |
+| --- | --- |
+| [Atom 0.6](atom/) | [ProductFormPage.php](atom/app/Pages/ProductFormPage.php) |
+| [Yii 1.1](yii1/) | [ProductFormPage.php](yii1/src/ProductFormPage.php) |
+| [Yii 2](yii2/) | [ProductFormPage.php](yii2/src/ProductFormPage.php) |
+| [Yii 3](yii3/) | [ProductFormPage.php](yii3/src/Web/Catalogue/ProductFormPage.php) |
+| [Symfony 7.4](symfony/) | [ProductFormPage.php](symfony/src/Page/ProductFormPage.php) |
+| [Laravel 12](laravel/) | [ProductFormPage.php](laravel/app/Pages/ProductFormPage.php) |
+| [Slim 4](slim/) | [ProductFormPage.php](slim/app/Pages/ProductFormPage.php) |
 
 ## Run an example
 
@@ -32,9 +35,72 @@ Open [the catalogue](http://127.0.0.1:8080/products).
 Run one demo at a time on port 8080. Stop it with Ctrl+C.
 The setup scripts create local configuration where needed and preserve existing keys.
 
+## How the templates work
+
+Open the [product list](packages/catalogue/templates/ProductsPage.atom.html). This is the same file in all seven apps.
+
+~~~html
+<CatalogueHeader title="Product catalogue" description="Tools and everyday supplies for the workshop.">
+    <Button href="/products/new" atom:navigate variant="primary">Add product</Button>
+</CatalogueHeader>
+~~~
+
+[Atom View](https://github.com/atom-fm/view) renders `.atom.html` files on the server. You can mix HTML, component tags and PHP expressions. The [header](packages/catalogue/components/CatalogueHeader.atom.html) is itself a template. It prints the title with `{{ $title }}`, which escapes the text, and places the button where it finds `<Slot />`. The edit page reuses that header without a button.
+
+[Atom Components](https://github.com/atom-fm/components) supplies the button, cards, form controls and confirmation dialog. Each app supplies its own layout. Try changing the title in the shared template, then open the catalogue in a second framework.
+
+## What happens when you save?
+
+Edit a product, enter `abc` for the price and click **Save product**. The form keeps your input and shows a validation error. Change the price to `19.95` and save again. You return to the list with the updated price and a confirmation message.
+
+The [edit template](packages/catalogue/templates/ProductFormPage.atom.html) connects the form to PHP. Here is the price field and submit button, with the other fields and styling omitted.
+
+~~~html
+<Form :model="$this->form" submit="form.submit(true)" csrf>
+    <TextField name="price" label="Price (USD)" required errorRole="alert" />
+    <Button type="submit">Save product</Button>
+</Form>
+~~~
+
+- `:model` evaluates a PHP expression. The form reads values and errors from the page's form object.
+- `csrf` includes the token the server checks on submission.
+- `form.submit(true)` tells [Atom Page](https://github.com/atom-fm/page) to call the form's `#[PageAction]` method with a boolean argument. In the [Yii 2 form](yii2/src/ProductForm.php), Yii validates the fields and the method saves only when validation succeeds and `$commit` is true.
+
+~~~mermaid
+sequenceDiagram
+    participant B as Browser
+    participant A as Atom Client
+    participant P as PHP page and form
+    participant D as SQLite
+    B->>A: Save product
+    A->>P: POST fields, action and CSRF token
+    P->>P: Check token, bind fields and validate
+    alt Invalid price
+        P-->>A: 422 with form HTML and errors
+    else Valid price
+        P->>D: Update product
+        P-->>A: 303 redirect to /products
+        A->>P: GET /products
+        P-->>A: 200 with catalogue HTML
+    end
+    A->>B: MorphDOM updates the existing page
+~~~
+
+[Atom Client](https://github.com/atom-fm/client) handles the form submission and links marked `atom:navigate`. The server sends HTML. The client finds the matching `atom:update-root` in that HTML and uses [MorphDOM](https://github.com/patrick-steele-idem/morphdom) to update the changed elements. You can inspect the POST and redirect in your browser's Network panel or disable JavaScript and try the same form with full-page navigation.
+
+## Related projects
+
+- [Laravel Livewire](https://livewire.laravel.com/docs/4.x/morphing) explains how to apply server-rendered HTML while preserving existing DOM elements.
+- [Symfony UX Live Components](https://symfony.com/bundles/ux-live-component/current/index.html) shows how PHP component actions and Twig templates work together in Symfony.
+- [htmx](https://htmx.org/docs/) uses HTML attributes to request server-rendered content and choose where it goes.
+
+These examples explore how much of the same UI and interaction code can travel between PHP frameworks. You can compare the [native Atom form](atom/app/Pages/ProductForm.php) with the [Yii 2 form](yii2/src/ProductForm.php) while keeping the template and database unchanged.
+
 ## Shared catalogue
 
 The [PDO repository](packages/catalogue/src/Products.php), [product](packages/catalogue/src/Product.php), [prices](packages/catalogue/src/Price.php), [schema](packages/catalogue/schema.sql), [page templates](packages/catalogue/templates/) and [header](packages/catalogue/components/CatalogueHeader.atom.html) live in one local Composer package. Each framework provides its layout, routing, validation and actions.
+
+Keep the repository layout intact when working from a checkout. Each CI download includes a copy of the shared catalogue package.
 
 To export one app from a checkout, run `node tools/export.mjs yii2 dist/yii2` with Node.js 22, Git and Composer. Use a new output directory. The exporter copies tracked sources, bundles the package and adjusts the lockfile. CI installs and tests a separate copy before uploading the clean download.
 

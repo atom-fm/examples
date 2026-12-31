@@ -3,5 +3,4 @@ atom:
     component_directory: !php/const CatalogueData\Catalogue::COMPONENTS
     strict_components: true
     components:
-        Slot: Atom\View\Component\Slot
         CatalogueLayout: App\View\CatalogueLayout
