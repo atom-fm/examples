@@ -7,7 +7,7 @@
         "php": "^8.4",
         "ext-pdo_sqlite": "*",
         "ext-mbstring": "*",
-        "atom-fm/page": "^1.6.0",
+        "atom-fm/page": "^1.7.0",
         "composer-runtime-api": "^2.1"
     },
     "autoload": {

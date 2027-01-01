@@ -1,6 +1,6 @@
 # Product catalogue with native Atom
 
-This standalone reference uses [Atom Framework 0.6](https://packagist.org/packages/atom-fm/framework), Atom Components and Atom View. It runs on PHP 8.4 with Composer 2 and PDO SQLite. From this directory run
+This standalone reference uses [Atom Framework 0.9](https://packagist.org/packages/atom-fm/framework), Atom Components and Atom View. It runs on PHP 8.4 with Composer 2 and PDO SQLite. From this directory run
 
 ```sh
 composer install
@@ -17,9 +17,7 @@ The [catalogue package](../packages/catalogue/) supplies the data access code, h
 
 ## Run with FrankenPHP
 
-Worker mode currently needs the local Atom Framework, Page and ORM changes.
-The released packages pinned by this example still support `composer demo`.
-With the worker-enabled packages installed, run the following from this directory.
+After installing the dependencies, run the following from this directory with FrankenPHP installed.
 
 ```sh
 frankenphp run --config Caddyfile
@@ -41,4 +39,4 @@ with a disposable catalogue database.
 
 Compare the form with [Yii 2](https://github.com/atom-fm/examples/tree/main/yii2), [Yii 3](https://github.com/atom-fm/examples/tree/main/yii3) and [Symfony](https://github.com/atom-fm/examples/tree/main/symfony).
 
-The [browser suite](https://github.com/atom-fm/examples/tree/main/tests) also tests nested state. Native Atom posts state with actions. The test fixture separately saves the counter in the session so a full reload or a new tab can restore it.
+The [browser suite](https://github.com/atom-fm/examples/tree/main/tests) also tests nested state. Atom Client submits signed snapshots with actions. A fresh GET starts a new snapshot, so tabs can update independently.

@@ -44,13 +44,15 @@ Atom View renders PHP data and components into HTML. The browser can display tha
 
 [Atom Client](https://github.com/atom-fm/client) handles interactions such as following a link or submitting a form. [MorphDOM](https://github.com/patrick-steele-idem/morphdom) compares the new HTML with the existing page and updates the elements that changed inside the matching `atom:update-root`. The same templates work with full-page navigation when JavaScript is disabled.
 
+When a page declares `#[State]` properties, Atom Pages sends a signed snapshot with the HTML. Atom Client returns that snapshot with the next action, so two tabs can update independently. A fresh GET starts with a new snapshot. Signed values are readable in the browser. See [view state options](https://github.com/atom-fm/page#view-state) for encryption and server-side storage.
+
 ## Choose a framework
 
 The seven runnable apps share one product catalogue so you can compare integrations side by side. Follow the same [form template](packages/catalogue/templates/ProductFormPage.atom.html) into the PHP page for your framework, or use native Atom as a reference.
 
 | Framework and setup | Edit page |
 | --- | --- |
-| [Atom 0.6](atom/) | [ProductFormPage.php](atom/app/Pages/ProductFormPage.php) |
+| [Atom 0.9](atom/) | [ProductFormPage.php](atom/app/Pages/ProductFormPage.php) |
 | [Yii 1.1](yii1/) | [ProductFormPage.php](yii1/src/Pages/ProductFormPage.php) |
 | [Yii 2](yii2/) | [ProductFormPage.php](yii2/src/Pages/ProductFormPage.php) |
 | [Yii 3](yii3/) | [ProductFormPage.php](yii3/src/Pages/ProductFormPage.php) |

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "471c942583c012cad6d3f1675993193a",
+    "content-hash": "a61904541154385466314492ba40fa03",
     "packages": [
         {
             "name": "atom-fm/client",
@@ -93,16 +93,16 @@
         },
         {
             "name": "atom-fm/di",
-            "version": "v1.2.1",
+            "version": "v1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/atom-fm/di.git",
-                "reference": "580a18fe3e37c2843e63fc194320f81d723cdaca"
+                "reference": "5a089ca6c48efe8701f0b8b04608e77383ac6425"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/atom-fm/di/zipball/580a18fe3e37c2843e63fc194320f81d723cdaca",
-                "reference": "580a18fe3e37c2843e63fc194320f81d723cdaca",
+                "url": "https://api.github.com/repos/atom-fm/di/zipball/5a089ca6c48efe8701f0b8b04608e77383ac6425",
+                "reference": "5a089ca6c48efe8701f0b8b04608e77383ac6425",
                 "shasum": ""
             },
             "require": {
@@ -115,7 +115,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.2.x-dev"
+                    "dev-master": "1.3.x-dev"
                 }
             },
             "autoload": {
@@ -130,9 +130,9 @@
             "description": "Constructor injection and scoped service providers for PHP",
             "support": {
                 "issues": "https://github.com/atom-fm/di/issues",
-                "source": "https://github.com/atom-fm/di/tree/v1.2.1"
+                "source": "https://github.com/atom-fm/di/tree/v1.3.0"
             },
-            "time": "2026-12-31T00:48:06+00:00"
+            "time": "2027-01-01T16:17:39+00:00"
         },
         {
             "name": "atom-fm/example-catalogue",
@@ -142,7 +142,7 @@
                 "url": "../packages/catalogue"
             },
             "require": {
-                "atom-fm/page": "^1.6.0",
+                "atom-fm/page": "^1.7.0",
                 "composer-runtime-api": "^2.1",
                 "ext-mbstring": "*",
                 "ext-pdo_sqlite": "*",
@@ -164,20 +164,23 @@
         },
         {
             "name": "atom-fm/page",
-            "version": "v1.6.0",
+            "version": "v1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/atom-fm/page.git",
-                "reference": "b047349fa5a407d8952b3a37d53a70d4b9d2e0e6"
+                "reference": "79653155ea63aeb8781896766517e614e5f00f21"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/atom-fm/page/zipball/b047349fa5a407d8952b3a37d53a70d4b9d2e0e6",
-                "reference": "b047349fa5a407d8952b3a37d53a70d4b9d2e0e6",
+                "url": "https://api.github.com/repos/atom-fm/page/zipball/79653155ea63aeb8781896766517e614e5f00f21",
+                "reference": "79653155ea63aeb8781896766517e614e5f00f21",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.4"
+            },
+            "conflict": {
+                "atom-fm/framework": ">=0.7 <0.9"
             },
             "require-dev": {
                 "phpunit/phpunit": "^11.0"
@@ -185,7 +188,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.6.x-dev"
+                    "dev-master": "1.7.x-dev"
                 }
             },
             "autoload": {
@@ -202,7 +205,7 @@
                 "issues": "https://github.com/atom-fm/atom/issues",
                 "source": "https://github.com/atom-fm/atom/tree/master/packages/page"
             },
-            "time": "2026-12-31T18:14:37+00:00"
+            "time": "2027-01-01T16:17:46+00:00"
         },
         {
             "name": "atom-fm/view",
@@ -249,22 +252,22 @@
         },
         {
             "name": "atom-fm/yii1",
-            "version": "v0.4.1",
+            "version": "v0.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/atom-fm/yii1.git",
-                "reference": "3b6f12678c7e7955b31c1cb369f41fcf16c02731"
+                "reference": "f6507fb62a82d9b1f1209904311244e4af1a146b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/atom-fm/yii1/zipball/3b6f12678c7e7955b31c1cb369f41fcf16c02731",
-                "reference": "3b6f12678c7e7955b31c1cb369f41fcf16c02731",
+                "url": "https://api.github.com/repos/atom-fm/yii1/zipball/f6507fb62a82d9b1f1209904311244e4af1a146b",
+                "reference": "f6507fb62a82d9b1f1209904311244e4af1a146b",
                 "shasum": ""
             },
             "require": {
                 "atom-fm/client": "^0.1.1",
                 "atom-fm/components": "^0.4.1",
-                "atom-fm/page": "^1.5",
+                "atom-fm/page": "^1.7",
                 "atom-fm/view": "^1.3",
                 "php": "^8.4",
                 "yiisoft/yii": "^1.1.33"
@@ -272,7 +275,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "0.4.x-dev"
+                    "dev-master": "0.5.x-dev"
                 }
             },
             "autoload": {
@@ -289,7 +292,7 @@
                 "issues": "https://github.com/atom-fm/atom/issues",
                 "source": "https://github.com/atom-fm/atom/tree/master/packages/yii1"
             },
-            "time": "2026-12-31T15:34:20+00:00"
+            "time": "2027-01-01T16:17:53+00:00"
         },
         {
             "name": "yiisoft/yii",

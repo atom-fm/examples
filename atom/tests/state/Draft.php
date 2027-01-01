@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace BrowserTests;
 
-use Atom\Di\Attributes\Inject;
 use Atom\Page\PageAction;
-use Atom\Session\SessionInterface;
 
 final class Draft
 {
@@ -20,12 +18,11 @@ final class Item
     public bool $active = false;
 
     #[PageAction]
-    public function add(int $amount, string $label, bool $active, #[Inject(SessionInterface::class)] SessionInterface $session): void
+    public function add(int $amount, string $label, bool $active): void
     {
         $this->count += $amount;
         $this->label = $label;
         $this->active = $active;
-        $session->put("test.item", [$this->count, $label, $active]);
     }
 
     public function summary(): string
