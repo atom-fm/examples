@@ -15,6 +15,22 @@ The [PDO repository](../packages/catalogue/src/Products.php) creates `storage/ca
 
 The [catalogue package](../packages/catalogue/) supplies the data access code, header and page templates. Keep the full checkout or use the standalone download from GitHub Actions.
 
+## Run with FrankenPHP
+
+Worker mode currently needs the local Atom Framework, Page and ORM changes.
+The released packages pinned by this example still support `composer demo`.
+With the worker-enabled packages installed, run the following from this directory.
+
+```sh
+frankenphp run --config Caddyfile
+```
+
+Open [the catalogue](http://127.0.0.1:8080/products). The local [Caddyfile](Caddyfile)
+starts one PHP worker. The [entry point](public/index.php) boots the application
+once and reuses it for up to 500 requests. Restart the server after editing PHP
+or templates. Use `ATOM_BROWSER_TESTS=1` only when running the browser suite
+with a disposable catalogue database.
+
 ## Follow the form submission
 
 1. [CatalogueServices](app/CatalogueServices.php) scopes the Products service to one request so the page and its form action share a SQLite connection. [Application](app/Application.php) registers page discovery, CSRF middleware, component resources and Atom Client. [Layout](app/Components/CatalogueLayout.atom.html) loads MorphDOM and defines the update root.

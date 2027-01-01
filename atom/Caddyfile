@@ -1,0 +1,17 @@
+{
+	admin off
+	frankenphp {
+		num_threads 1
+		worker {
+			file public/index.php
+			num 1
+			env ATOM_FRANKENPHP 1
+		}
+	}
+}
+
+http://127.0.0.1:8080 {
+	bind 127.0.0.1
+	root * public
+	php_server
+}

@@ -51,7 +51,7 @@ final class Application extends \Atom\Application
     protected function pages(PageRegistry $pages): void
     {
         $pages->directory("@app/Pages", middlewares: [CsrfMiddleware::class]);
-        if (PHP_SAPI === "cli-server" && getenv("ATOM_BROWSER_TESTS") === "1") {
+        if ((PHP_SAPI === "cli-server" || PHP_SAPI === "frankenphp") && getenv("ATOM_BROWSER_TESTS") === "1") {
             $pages->directory(dirname(__DIR__) . "/tests/state", middlewares: [CsrfMiddleware::class]);
         }
     }
